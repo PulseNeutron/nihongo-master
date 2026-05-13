@@ -1,0 +1,3999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本語マスター — Nihongo Master</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   NIHONGO MASTER — Full Japanese Learning Platform
+   6 Levels: N5 → N4 → N3 → N2 → N1 → Business Japanese
+   ===================================================================== */
+
+:root {
+  --sakura:       #e8798a;
+  --sakura-light: #fce8eb;
+  --sakura-dark:  #c0566a;
+  --ink:          #18182b;
+  --ink2:         #2d2d44;
+  --gold:         #c9933a;
+  --gold-light:   #faf0dc;
+  --jade:         #2a7d5f;
+  --jade-light:   #d4ede5;
+  --sky:          #3a6fa8;
+  --sky-light:    #dde9f7;
+  --paper:        #faf8f4;
+  --paper2:       #f3ede3;
+  --paper3:       #e8dfd0;
+  --border:       rgba(24,24,43,0.1);
+  --shadow-sm:    0 2px 12px rgba(24,24,43,0.07);
+  --shadow-md:    0 4px 30px rgba(24,24,43,0.1);
+  --shadow-lg:    0 8px 60px rgba(24,24,43,0.14);
+  --radius:       14px;
+  --radius-lg:    20px;
+  --radius-xl:    28px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--paper3); border-radius:3px; }
+
+/* ── Screens ── */
+.screen { display:none; min-height:100vh; flex-direction:column; }
+.screen.active { display:flex; }
+
+/* =====================================================================
+   SCREEN 1 — SPLASH / HOME
+   ===================================================================== */
+#screen-home {
+  background: linear-gradient(150deg, #fce8eb 0%, #faf8f4 45%, #dde9f7 100%);
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+  position:relative;
+  overflow:hidden;
+}
+
+#screen-home::before {
+  content:'';
+  position:absolute;
+  width:600px; height:600px;
+  border-radius:50%;
+  background: radial-gradient(circle, rgba(232,121,138,0.12) 0%, transparent 70%);
+  top:-100px; left:-100px;
+  pointer-events:none;
+}
+#screen-home::after {
+  content:'';
+  position:absolute;
+  width:500px; height:500px;
+  border-radius:50%;
+  background: radial-gradient(circle, rgba(58,111,168,0.1) 0%, transparent 70%);
+  bottom:-80px; right:-80px;
+  pointer-events:none;
+}
+
+.splash-card {
+  background:white;
+  border-radius:var(--radius-xl);
+  padding:3rem 3.5rem;
+  max-width:520px;
+  width:100%;
+  box-shadow:var(--shadow-lg);
+  position:relative;
+  z-index:2;
+  text-align:center;
+}
+
+.splash-kamon {
+  font-family:'Noto Serif JP',serif;
+  font-size:5rem;
+  line-height:1;
+  color:var(--sakura);
+  margin-bottom:0.5rem;
+  display:block;
+  text-shadow:0 4px 20px rgba(232,121,138,0.25);
+}
+
+.splash-title {
+  font-size:1.75rem;
+  font-weight:600;
+  color:var(--ink);
+  letter-spacing:-0.02em;
+}
+
+.splash-subtitle {
+  font-family:'Noto Sans JP',sans-serif;
+  font-size:0.9rem;
+  color:#888;
+  margin-bottom:0.3rem;
+}
+
+.splash-tagline {
+  font-size:0.85rem;
+  color:#aaa;
+  margin-bottom:2.5rem;
+}
+
+.splash-features {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0.6rem;
+  margin-bottom:2rem;
+  text-align:left;
+}
+
+.feature-pill {
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  padding:0.6rem 0.9rem;
+  background:var(--paper);
+  border-radius:10px;
+  font-size:0.8rem;
+  font-weight:500;
+  color:var(--ink2);
+  border:1px solid var(--border);
+}
+
+.feature-pill .icon { font-size:1rem; flex-shrink:0; }
+
+.api-box {
+  background:var(--paper);
+  border-radius:var(--radius);
+  padding:1.25rem;
+  margin-bottom:1.5rem;
+  text-align:left;
+  border:1px solid var(--border);
+}
+
+.api-box label {
+  font-size:0.72rem;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:#999;
+  display:block;
+  margin-bottom:0.5rem;
+}
+
+.api-input {
+  width:100%;
+  padding:0.75rem 1rem;
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  font-family:'DM Mono',monospace;
+  font-size:0.82rem;
+  background:white;
+  color:var(--ink);
+  outline:none;
+  transition:border-color 0.2s;
+}
+.api-input:focus { border-color:var(--sakura); }
+.api-input::placeholder { color:#ccc; }
+
+.api-note {
+  font-size:0.73rem;
+  color:#bbb;
+  margin-top:0.5rem;
+}
+.api-note a { color:var(--sakura); text-decoration:none; }
+.api-note a:hover { text-decoration:underline; }
+
+/* ── Published home screen ── */
+.splash-levels-preview {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0.5rem;
+  margin-bottom:2rem;
+  text-align:left;
+}
+
+.slp-item {
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  padding:0.55rem 0.75rem;
+  background:var(--paper);
+  border-radius:10px;
+  font-size:0.8rem;
+  font-weight:500;
+  border:1px solid var(--border);
+  color:var(--ink2);
+}
+
+.splash-footer-note {
+  margin-top:1.5rem;
+  font-size:0.78rem;
+  color:#aaa;
+  line-height:1.8;
+  text-align:center;
+}
+
+/* ── Admin panel (hidden) ── */
+.admin-overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  backdrop-filter:blur(4px);
+}
+
+.admin-card {
+  background:white;
+  border-radius:20px;
+  padding:2.5rem;
+  max-width:440px;
+  width:90%;
+  box-shadow:0 20px 60px rgba(0,0,0,0.3);
+}
+
+.admin-card h2 {
+  font-size:1.2rem;
+  font-weight:700;
+  margin-bottom:0.3rem;
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+}
+
+.admin-card p { font-size:0.82rem; color:#888; margin-bottom:1.25rem; }
+
+.admin-input {
+  width:100%;
+  padding:0.85rem 1rem;
+  border:2px solid var(--border);
+  border-radius:10px;
+  font-family:'DM Mono',monospace;
+  font-size:0.82rem;
+  outline:none;
+  margin-bottom:1rem;
+  transition:border-color 0.2s;
+}
+.admin-input:focus { border-color:var(--sakura); }
+
+.admin-btns { display:flex; gap:0.75rem; }
+
+.admin-save {
+  flex:1;
+  padding:0.85rem;
+  background:var(--sakura);
+  color:white;
+  border:none;
+  border-radius:10px;
+  font-family:'DM Sans',sans-serif;
+  font-weight:600;
+  cursor:pointer;
+  transition:background 0.2s;
+}
+.admin-save:hover { background:var(--sakura-dark); }
+
+.admin-cancel {
+  padding:0.85rem 1.25rem;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:transparent;
+  font-family:'DM Sans',sans-serif;
+  cursor:pointer;
+  color:#888;
+  transition:all 0.15s;
+}
+.admin-cancel:hover { color:var(--ink); border-color:#888; }
+
+.admin-status {
+  font-size:0.78rem;
+  padding:0.5rem 0.75rem;
+  border-radius:8px;
+  margin-bottom:1rem;
+}
+.admin-status.set { background:var(--jade-light); color:var(--jade); }
+.admin-status.unset { background:#fcebeb; color:#a32d2d; }
+
+.btn-start {
+  width:100%;
+  padding:1.1rem;
+  background:var(--sakura);
+  color:white;
+  border:none;
+  border-radius:var(--radius);
+  font-family:'DM Sans',sans-serif;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+  letter-spacing:0.01em;
+  transition:all 0.2s;
+  box-shadow:0 4px 20px rgba(232,121,138,0.35);
+}
+.btn-start:hover {
+  background:var(--sakura-dark);
+  transform:translateY(-2px);
+  box-shadow:0 6px 28px rgba(232,121,138,0.4);
+}
+
+.level-tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:0.4rem;
+  justify-content:center;
+  margin-top:1.5rem;
+}
+
+.level-tag {
+  padding:0.3rem 0.8rem;
+  border-radius:20px;
+  font-size:0.75rem;
+  font-weight:500;
+}
+
+/* =====================================================================
+   TOP NAV BAR (shared)
+   ===================================================================== */
+.topnav {
+  background:white;
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:200;
+  box-shadow:var(--shadow-sm);
+}
+
+.nav-logo {
+  display:flex;
+  align-items:center;
+  gap:0.75rem;
+  text-decoration:none;
+}
+
+.nav-logo-kanji {
+  font-family:'Noto Serif JP',serif;
+  font-size:1.6rem;
+  color:var(--sakura);
+  line-height:1;
+}
+
+.nav-logo-text {
+  font-weight:600;
+  font-size:1rem;
+  color:var(--ink);
+}
+
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+
+.xp-chip {
+  background:var(--gold-light);
+  color:var(--gold);
+  padding:0.4rem 1rem;
+  border-radius:20px;
+  font-weight:700;
+  font-size:0.82rem;
+  border:1px solid rgba(201,147,58,0.2);
+}
+
+.streak-chip {
+  background:var(--sakura-light);
+  color:var(--sakura-dark);
+  padding:0.4rem 1rem;
+  border-radius:20px;
+  font-weight:700;
+  font-size:0.82rem;
+}
+
+/* =====================================================================
+   SCREEN 2 — COURSE MAP
+   ===================================================================== */
+#screen-map { background:var(--paper); }
+
+.map-hero {
+  background:linear-gradient(135deg, var(--ink) 0%, var(--ink2) 100%);
+  padding:3rem 2rem;
+  text-align:center;
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+
+.map-hero::before {
+  content:'日本語';
+  font-family:'Noto Serif JP',serif;
+  font-size:8rem;
+  color:rgba(255,255,255,0.04);
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  white-space:nowrap;
+}
+
+.map-hero h1 { font-size:1.8rem; font-weight:600; margin-bottom:0.4rem; }
+.map-hero p { color:rgba(255,255,255,0.6); font-size:0.9rem; }
+
+.map-progress-wrap {
+  max-width:400px;
+  margin:1.5rem auto 0.5rem;
+}
+
+.map-progress-track {
+  height:8px;
+  background:rgba(255,255,255,0.15);
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.map-progress-fill {
+  height:100%;
+  background:var(--sakura);
+  border-radius:10px;
+  transition:width 0.6s cubic-bezier(.4,0,.2,1);
+}
+
+.map-progress-label {
+  font-size:0.8rem;
+  color:rgba(255,255,255,0.5);
+  margin-top:0.4rem;
+}
+
+.map-stats {
+  display:flex;
+  gap:1rem;
+  justify-content:center;
+  margin-top:1.5rem;
+}
+
+.map-stat {
+  background:rgba(255,255,255,0.08);
+  border-radius:12px;
+  padding:0.75rem 1.5rem;
+  text-align:center;
+}
+
+.map-stat-num { font-size:1.4rem; font-weight:700; }
+.map-stat-lbl { font-size:0.72rem; color:rgba(255,255,255,0.5); }
+
+.levels-container {
+  max-width:860px;
+  margin:0 auto;
+  padding:2rem;
+}
+
+/* Level accordion */
+.level-card {
+  background:white;
+  border-radius:var(--radius-lg);
+  margin-bottom:1.25rem;
+  border:1px solid var(--border);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow 0.2s;
+}
+.level-card:hover { box-shadow:var(--shadow-md); }
+
+.level-header {
+  padding:1.4rem 1.75rem;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  cursor:pointer;
+  user-select:none;
+  transition:background 0.15s;
+}
+.level-header:hover { background:var(--paper); }
+
+.level-icon-wrap {
+  width:54px; height:54px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.5rem;
+  flex-shrink:0;
+}
+
+.level-meta { flex:1; min-width:0; }
+
+.level-title {
+  font-size:1.05rem;
+  font-weight:600;
+  margin-bottom:0.2rem;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.level-jp {
+  font-family:'Noto Sans JP',sans-serif;
+  font-size:0.78rem;
+  color:#aaa;
+  margin-bottom:0.3rem;
+}
+
+.level-desc-text {
+  font-size:0.8rem;
+  color:#888;
+}
+
+.level-badge {
+  padding:0.35rem 0.9rem;
+  border-radius:20px;
+  font-size:0.78rem;
+  font-weight:600;
+  flex-shrink:0;
+}
+
+.level-chevron {
+  font-size:1rem;
+  color:#ccc;
+  transition:transform 0.25s;
+  flex-shrink:0;
+}
+.level-card.open .level-chevron { transform:rotate(180deg); }
+
+/* Lessons list */
+.lessons-panel {
+  border-top:1px solid var(--border);
+  display:none;
+}
+.level-card.open .lessons-panel { display:block; }
+
+.lesson-row {
+  padding:1rem 1.75rem;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  cursor:pointer;
+  border-bottom:1px solid var(--border);
+  transition:background 0.15s;
+  position:relative;
+}
+.lesson-row:last-child { border-bottom:none; }
+.lesson-row:hover:not(.locked) { background:var(--paper); }
+.lesson-row.locked { cursor:not-allowed; opacity:0.5; }
+
+.lesson-num-badge {
+  width:38px; height:38px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:0.8rem;
+  font-weight:700;
+  flex-shrink:0;
+}
+
+.lesson-text { flex:1; min-width:0; }
+.lesson-name { font-size:0.95rem; font-weight:500; }
+.lesson-jp-name { font-family:'Noto Sans JP',sans-serif; font-size:0.78rem; color:#bbb; }
+
+.lesson-action {
+  font-size:1rem;
+  color:#ccc;
+}
+
+/* =====================================================================
+   SCREEN 3 — LESSON VIEW
+   ===================================================================== */
+#screen-lesson { background:var(--paper); }
+
+.lesson-topbar {
+  background:white;
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  height:60px;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  position:sticky;
+  top:0;
+  z-index:200;
+}
+
+.btn-back {
+  display:flex;
+  align-items:center;
+  gap:0.4rem;
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.88rem;
+  font-weight:500;
+  color:#888;
+  padding:0.35rem 0.6rem;
+  border-radius:8px;
+  transition:all 0.15s;
+  flex-shrink:0;
+}
+.btn-back:hover { color:var(--sakura); background:var(--sakura-light); }
+
+.lesson-top-progress {
+  flex:1;
+  height:6px;
+  background:var(--paper3);
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.lesson-top-fill {
+  height:100%;
+  background:var(--sakura);
+  border-radius:10px;
+  transition:width 0.4s ease;
+}
+
+.lesson-xp-label {
+  font-size:0.82rem;
+  font-weight:700;
+  color:var(--gold);
+  flex-shrink:0;
+}
+
+/* ── Lesson body ── */
+.lesson-body {
+  max-width:740px;
+  margin:0 auto;
+  padding:2rem;
+  width:100%;
+}
+
+/* ── Step pill ── */
+.step-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:0.5rem;
+  padding:0.35rem 1rem;
+  border-radius:20px;
+  font-size:0.75rem;
+  font-weight:700;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  margin-bottom:1.25rem;
+}
+
+/* ── White lesson card ── */
+.lesson-card {
+  background:white;
+  border-radius:var(--radius-lg);
+  padding:2rem;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  margin-bottom:1.5rem;
+}
+
+/* ── Explain ── */
+.explain-header {
+  display:flex;
+  align-items:flex-start;
+  gap:1.25rem;
+  margin-bottom:1.5rem;
+  padding-bottom:1.5rem;
+  border-bottom:1px solid var(--border);
+}
+
+.explain-icon-big {
+  font-size:2.5rem;
+  line-height:1;
+  flex-shrink:0;
+}
+
+.explain-lesson-title {
+  font-size:1.4rem;
+  font-weight:700;
+  letter-spacing:-0.02em;
+  margin-bottom:0.3rem;
+}
+
+.explain-lesson-jp {
+  font-family:'Noto Serif JP',serif;
+  font-size:1.1rem;
+  color:var(--sakura);
+}
+
+.textbook-def {
+  background:linear-gradient(135deg, var(--ink) 0%, var(--ink2) 100%);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  color:white;
+  margin-bottom:1.25rem;
+  position:relative;
+  overflow:hidden;
+}
+
+.textbook-def::before {
+  content:'"';
+  font-family:'Noto Serif JP',serif;
+  font-size:8rem;
+  color:rgba(255,255,255,0.05);
+  position:absolute;
+  top:-1rem;
+  left:0.5rem;
+  line-height:1;
+  pointer-events:none;
+}
+
+.textbook-def p {
+  font-size:0.95rem;
+  line-height:1.8;
+  color:rgba(255,255,255,0.88);
+  position:relative;
+}
+
+.key-points {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(200px,1fr));
+  gap:0.75rem;
+}
+
+.key-point {
+  background:var(--paper);
+  border-radius:var(--radius);
+  padding:0.9rem;
+  border:1px solid var(--border);
+  font-size:0.83rem;
+  display:flex;
+  gap:0.5rem;
+  align-items:flex-start;
+}
+
+.key-point .kp-icon { flex-shrink:0; font-size:1rem; }
+
+/* ── Vocabulary ── */
+.vocab-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(185px,1fr));
+  gap:0.75rem;
+}
+
+.vocab-card {
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1rem 1.1rem;
+  cursor:pointer;
+  transition:all 0.2s;
+  position:relative;
+  overflow:hidden;
+}
+.vocab-card::before {
+  content:'';
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:3px;
+  background:var(--sakura);
+  opacity:0;
+  transition:opacity 0.2s;
+}
+.vocab-card:hover { border-color:var(--sakura); transform:translateY(-2px); box-shadow:var(--shadow-sm); }
+.vocab-card:hover::before { opacity:1; }
+
+.vc-jp {
+  font-family:'Noto Serif JP',serif;
+  font-size:1.5rem;
+  font-weight:600;
+  margin-bottom:0.2rem;
+  color:var(--ink);
+}
+
+.vc-romaji {
+  font-family:'DM Mono',monospace;
+  font-size:0.72rem;
+  color:var(--sakura);
+  margin-bottom:0.25rem;
+  letter-spacing:0.02em;
+}
+
+.vc-en {
+  font-size:0.82rem;
+  color:#666;
+  font-weight:500;
+}
+
+/* ── Grammar table ── */
+.grammar-table-wrap {
+  overflow-x:auto;
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+}
+
+.grammar-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:0.88rem;
+}
+
+.grammar-table thead tr {
+  background:var(--paper2);
+}
+
+.grammar-table th {
+  padding:0.9rem 1.1rem;
+  text-align:left;
+  font-size:0.72rem;
+  font-weight:700;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:#999;
+  border-bottom:1px solid var(--border);
+  white-space:nowrap;
+}
+
+.grammar-table td {
+  padding:0.85rem 1.1rem;
+  border-bottom:1px solid var(--border);
+  vertical-align:top;
+  line-height:1.5;
+}
+.grammar-table tr:last-child td { border-bottom:none; }
+.grammar-table tr:hover td { background:var(--paper); }
+
+.cell-jp {
+  font-family:'Noto Sans JP',sans-serif;
+  font-size:1.05rem;
+  color:var(--sakura-dark);
+  font-weight:500;
+  white-space:nowrap;
+}
+
+/* ── Quiz ── */
+.quiz-question-block {
+  text-align:center;
+  margin-bottom:2rem;
+}
+
+.quiz-q-label {
+  font-size:0.8rem;
+  font-weight:600;
+  color:#bbb;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  margin-bottom:1rem;
+}
+
+.quiz-jp-display {
+  font-family:'Noto Serif JP',serif;
+  font-size:3.5rem;
+  color:var(--ink);
+  line-height:1.1;
+  margin-bottom:0.5rem;
+}
+
+.quiz-q-text {
+  font-size:1rem;
+  color:#888;
+}
+
+.quiz-dots {
+  display:flex;
+  gap:0.5rem;
+  justify-content:center;
+  margin-bottom:1.75rem;
+}
+
+.qdot {
+  width:10px; height:10px;
+  border-radius:50%;
+  background:var(--paper3);
+  transition:all 0.3s;
+}
+.qdot.done { background:var(--sakura); }
+.qdot.current { background:var(--gold); transform:scale(1.3); }
+
+.quiz-options {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0.75rem;
+}
+
+.q-opt {
+  padding:1rem 0.75rem;
+  border:2px solid var(--border);
+  border-radius:var(--radius);
+  cursor:pointer;
+  font-family:'DM Sans','Noto Sans JP',sans-serif;
+  font-size:0.9rem;
+  font-weight:500;
+  background:white;
+  color:var(--ink);
+  transition:all 0.2s;
+  text-align:center;
+  line-height:1.4;
+}
+.q-opt:hover:not(:disabled) { border-color:var(--sakura); background:var(--sakura-light); color:var(--sakura-dark); }
+.q-opt.correct  { border-color:var(--jade); background:var(--jade-light); color:var(--jade); }
+.q-opt.wrong    { border-color:#e24b4a; background:#fcebeb; color:#a32d2d; }
+.q-opt:disabled { cursor:not-allowed; }
+
+.btn-next-quiz {
+  width:100%;
+  margin-top:1rem;
+  padding:1rem;
+  background:var(--ink);
+  color:white;
+  border:none;
+  border-radius:var(--radius);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.95rem;
+  font-weight:600;
+  cursor:pointer;
+  display:none;
+  transition:background 0.2s;
+}
+.btn-next-quiz:hover { background:var(--ink2); }
+.btn-next-quiz.visible { display:block; }
+
+/* ── Typing practice ── */
+.type-display {
+  font-family:'Noto Serif JP',serif;
+  font-size:2.5rem;
+  text-align:center;
+  margin:1rem 0 0.5rem;
+  color:var(--ink);
+}
+
+.type-hint {
+  text-align:center;
+  font-size:0.82rem;
+  color:#bbb;
+  margin-bottom:1.5rem;
+  font-family:'DM Mono',monospace;
+}
+
+.type-input {
+  width:100%;
+  padding:1rem 1.25rem;
+  border:2px solid var(--border);
+  border-radius:var(--radius);
+  font-family:'DM Sans','Noto Sans JP',sans-serif;
+  font-size:1.05rem;
+  outline:none;
+  transition:border-color 0.2s;
+  background:white;
+}
+.type-input:focus { border-color:var(--sky); }
+.type-input.correct { border-color:var(--jade); background:var(--jade-light); }
+.type-input.wrong { border-color:#e24b4a; background:#fcebeb; }
+
+.type-feedback {
+  text-align:center;
+  padding:0.75rem 1rem;
+  border-radius:10px;
+  margin-top:0.75rem;
+  font-weight:600;
+  font-size:0.88rem;
+  display:none;
+}
+.type-feedback.ok  { background:var(--jade-light); color:var(--jade); display:block; }
+.type-feedback.bad { background:#fcebeb; color:#a32d2d; display:block; }
+
+.btn-check {
+  width:100%;
+  margin-top:0.75rem;
+  padding:0.9rem;
+  background:var(--sky);
+  color:white;
+  border:none;
+  border-radius:var(--radius);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.92rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:background 0.2s;
+}
+.btn-check:hover { background:#2a5f98; }
+
+/* ── Sentence builder ── */
+.sentence-builder {
+  background:var(--paper);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  border:1px solid var(--border);
+  margin-bottom:1rem;
+}
+
+.sentence-example {
+  font-family:'Noto Sans JP',sans-serif;
+  font-size:1.3rem;
+  color:var(--ink);
+  margin-bottom:0.5rem;
+  text-align:center;
+}
+
+.sentence-romaji {
+  font-family:'DM Mono',monospace;
+  font-size:0.8rem;
+  color:var(--sakura);
+  text-align:center;
+  margin-bottom:0.4rem;
+}
+
+.sentence-en {
+  font-size:0.88rem;
+  color:#888;
+  text-align:center;
+  font-style:italic;
+}
+
+.sentence-nav {
+  display:flex;
+  gap:0.75rem;
+  margin-top:1rem;
+  justify-content:center;
+}
+
+.btn-sn {
+  padding:0.55rem 1.25rem;
+  border-radius:20px;
+  border:1px solid var(--border);
+  background:white;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.85rem;
+  font-weight:500;
+  cursor:pointer;
+  transition:all 0.15s;
+}
+.btn-sn:hover { border-color:var(--sakura); color:var(--sakura); }
+
+/* ── AI Tutor ── */
+.ai-tutor-card {
+  background:linear-gradient(140deg, var(--ink) 0%, var(--ink2) 100%);
+  border-radius:var(--radius-lg);
+  padding:1.75rem;
+  color:white;
+}
+
+.ai-header-row {
+  display:flex;
+  align-items:center;
+  gap:0.9rem;
+  margin-bottom:1.25rem;
+  padding-bottom:1.25rem;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.ai-avatar {
+  width:44px; height:44px;
+  background:var(--sakura);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Noto Serif JP',serif;
+  font-size:1.2rem;
+  font-weight:700;
+  flex-shrink:0;
+  box-shadow:0 2px 12px rgba(232,121,138,0.4);
+}
+
+.ai-info-name { font-weight:600; font-size:0.95rem; }
+.ai-info-role { font-size:0.73rem; color:rgba(255,255,255,0.5); }
+
+.ai-status-dot {
+  width:8px; height:8px;
+  background:#4ade80;
+  border-radius:50%;
+  margin-left:auto;
+  box-shadow:0 0 6px rgba(74,222,128,0.6);
+  animation:pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+  0%,100% { opacity:1; }
+  50%      { opacity:0.4; }
+}
+
+.ai-mode-tabs {
+  display:flex;
+  gap:0.5rem;
+  margin-bottom:1rem;
+}
+
+.ai-mode-tab {
+  padding:0.4rem 0.9rem;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.15);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.78rem;
+  font-weight:500;
+  cursor:pointer;
+  color:rgba(255,255,255,0.6);
+  background:transparent;
+  transition:all 0.2s;
+}
+.ai-mode-tab.active { background:var(--sakura); border-color:var(--sakura); color:white; }
+
+.ai-chat-box {
+  background:rgba(255,255,255,0.06);
+  border-radius:var(--radius);
+  padding:1rem;
+  min-height:120px;
+  max-height:260px;
+  overflow-y:auto;
+  margin-bottom:1rem;
+}
+
+.ai-bubble {
+  margin-bottom:0.85rem;
+  font-size:0.88rem;
+  line-height:1.65;
+}
+
+.ai-bubble.sensei {
+  color:rgba(255,255,255,0.9);
+}
+
+.ai-bubble.student {
+  color:rgba(255,255,255,0.65);
+  padding-left:1rem;
+  border-left:2px solid var(--sakura);
+  margin-left:0.5rem;
+}
+
+.ai-bubble-label {
+  font-size:0.7rem;
+  font-weight:700;
+  letter-spacing:0.05em;
+  margin-bottom:0.25rem;
+  opacity:0.6;
+  text-transform:uppercase;
+}
+
+.ai-input-row {
+  display:flex;
+  gap:0.75rem;
+}
+
+.ai-text-input {
+  flex:1;
+  padding:0.8rem 1rem;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:var(--radius);
+  font-family:'DM Sans','Noto Sans JP',sans-serif;
+  font-size:0.88rem;
+  color:white;
+  outline:none;
+  transition:border-color 0.2s;
+}
+.ai-text-input::placeholder { color:rgba(255,255,255,0.3); }
+.ai-text-input:focus { border-color:var(--sakura); }
+
+.btn-ai-send {
+  padding:0.8rem 1.25rem;
+  background:var(--sakura);
+  border:none;
+  border-radius:var(--radius);
+  color:white;
+  font-family:'DM Sans',sans-serif;
+  font-weight:600;
+  font-size:0.85rem;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background 0.2s;
+}
+.btn-ai-send:hover { background:var(--sakura-dark); }
+.btn-ai-send:disabled { background:rgba(255,255,255,0.15); cursor:not-allowed; }
+
+.ai-suggested-questions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:0.4rem;
+  margin-bottom:1rem;
+}
+
+.ai-sq {
+  padding:0.35rem 0.8rem;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.15);
+  font-size:0.76rem;
+  cursor:pointer;
+  color:rgba(255,255,255,0.65);
+  background:transparent;
+  font-family:'DM Sans',sans-serif;
+  transition:all 0.15s;
+}
+.ai-sq:hover { border-color:var(--sakura); color:white; background:rgba(232,121,138,0.15); }
+
+/* typing indicator */
+.typing-indicator { display:inline-flex; gap:3px; align-items:center; }
+.typing-indicator span {
+  width:5px; height:5px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.5);
+  animation:tdot 1.2s infinite;
+}
+.typing-indicator span:nth-child(2) { animation-delay:0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay:0.4s; }
+@keyframes tdot {
+  0%,80%,100% { transform:translateY(0); opacity:0.5; }
+  40%          { transform:translateY(-5px); opacity:1; }
+}
+
+/* ── Big continue button ── */
+.btn-continue-big {
+  width:100%;
+  padding:1.1rem;
+  background:var(--sakura);
+  color:white;
+  border:none;
+  border-radius:var(--radius);
+  font-family:'DM Sans',sans-serif;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.2s;
+  box-shadow:0 4px 18px rgba(232,121,138,0.3);
+  margin-top:1.5rem;
+}
+.btn-continue-big:hover { background:var(--sakura-dark); transform:translateY(-1px); }
+
+/* ── Secondary button ── */
+.btn-secondary {
+  width:100%;
+  padding:0.9rem;
+  background:transparent;
+  color:#999;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.88rem;
+  cursor:pointer;
+  transition:all 0.15s;
+  margin-top:0.75rem;
+}
+.btn-secondary:hover { color:var(--ink); border-color:#999; }
+
+/* =====================================================================
+   SCREEN 4 — LESSON COMPLETE
+   ===================================================================== */
+#screen-complete { background:var(--paper); align-items:center; justify-content:center; padding:2rem; }
+
+.complete-card {
+  background:white;
+  border-radius:var(--radius-xl);
+  padding:3rem;
+  max-width:500px;
+  width:100%;
+  text-align:center;
+  box-shadow:var(--shadow-lg);
+  border:1px solid var(--border);
+}
+
+.complete-trophy { font-size:4.5rem; margin-bottom:1rem; }
+.complete-h { font-size:1.8rem; font-weight:700; letter-spacing:-0.02em; }
+.complete-jp { font-family:'Noto Serif JP',serif; font-size:1.2rem; color:var(--sakura); margin:0.3rem 0 1rem; }
+.complete-sub { color:#888; font-size:0.9rem; margin-bottom:1.75rem; line-height:1.7; }
+
+.complete-stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0.75rem;
+  margin-bottom:1.75rem;
+}
+
+.cs {
+  background:var(--paper);
+  border-radius:var(--radius);
+  padding:1rem 0.5rem;
+  border:1px solid var(--border);
+}
+
+.cs-num { font-size:1.5rem; font-weight:700; }
+.cs-lbl { font-size:0.72rem; color:#bbb; margin-top:0.2rem; }
+
+.xp-earned-banner {
+  background:var(--gold-light);
+  border:1px solid rgba(201,147,58,0.25);
+  border-radius:var(--radius);
+  padding:1rem 1.5rem;
+  font-weight:700;
+  font-size:1.1rem;
+  color:var(--gold);
+  margin-bottom:1.5rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.5rem;
+}
+
+.btn-done {
+  width:100%;
+  padding:1.1rem;
+  background:var(--sakura);
+  color:white;
+  border:none;
+  border-radius:var(--radius);
+  font-family:'DM Sans',sans-serif;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.2s;
+  box-shadow:0 4px 18px rgba(232,121,138,0.3);
+}
+.btn-done:hover { background:var(--sakura-dark); transform:translateY(-1px); }
+
+.btn-again {
+  width:100%;
+  padding:0.85rem;
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.88rem;
+  cursor:pointer;
+  color:#888;
+  margin-top:0.75rem;
+  transition:all 0.15s;
+}
+.btn-again:hover { color:var(--ink); border-color:#888; }
+
+/* =====================================================================
+   UTILITIES
+   ===================================================================== */
+.section-divider {
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  margin:1.5rem 0;
+  color:#ccc;
+  font-size:0.78rem;
+  font-weight:600;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+}
+.section-divider::before,
+.section-divider::after {
+  content:'';
+  flex:1;
+  height:1px;
+  background:var(--border);
+}
+
+.info-banner {
+  background:var(--sky-light);
+  border-left:3px solid var(--sky);
+  border-radius:0 var(--radius) var(--radius) 0;
+  padding:0.9rem 1.1rem;
+  font-size:0.85rem;
+  color:#2a5f98;
+  margin-bottom:1rem;
+}
+
+/* =====================================================================
+   SCREEN 5 — KANA CHART
+   ===================================================================== */
+#screen-kana { background:var(--paper); }
+
+.kana-chart-wrap {
+  max-width:860px;
+  margin:0 auto;
+  padding:2rem;
+}
+
+.kana-section-title {
+  font-size:1.3rem;
+  font-weight:700;
+  margin:2rem 0 1rem;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:0.75rem;
+}
+
+.kana-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(72px,1fr));
+  gap:0.5rem;
+  margin-bottom:2rem;
+}
+
+.kana-cell {
+  background:white;
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  padding:0.75rem 0.4rem;
+  text-align:center;
+  cursor:pointer;
+  transition:all 0.2s;
+  user-select:none;
+}
+.kana-cell:hover { border-color:var(--sakura); background:var(--sakura-light); transform:translateY(-2px); box-shadow:var(--shadow-sm); }
+.kana-cell.playing { border-color:var(--sakura); background:var(--sakura-light); }
+
+.kana-char {
+  font-family:'Noto Serif JP',serif;
+  font-size:1.6rem;
+  color:var(--ink);
+  line-height:1.2;
+  display:block;
+}
+
+.kana-rom {
+  font-family:'DM Mono',monospace;
+  font-size:0.68rem;
+  color:var(--sakura);
+  margin-top:0.2rem;
+  display:block;
+}
+
+.kana-tabs {
+  display:flex;
+  gap:0.5rem;
+  margin-bottom:1.5rem;
+  flex-wrap:wrap;
+}
+
+.kana-tab {
+  padding:0.5rem 1.25rem;
+  border-radius:20px;
+  border:1.5px solid var(--border);
+  background:white;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.85rem;
+  font-weight:500;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.kana-tab.active { background:var(--sakura); border-color:var(--sakura); color:white; }
+
+/* =====================================================================
+   SCREEN 6 — FLASHCARD MODE
+   ===================================================================== */
+#screen-flashcard { background:var(--paper); align-items:center; justify-content:center; padding:2rem; }
+
+.fc-container {
+  max-width:480px;
+  width:100%;
+}
+
+.fc-header {
+  text-align:center;
+  margin-bottom:2rem;
+}
+
+.fc-header h2 { font-size:1.4rem; font-weight:700; }
+.fc-header p  { color:#888; font-size:0.85rem; }
+
+.fc-card-wrap {
+  perspective:1000px;
+  margin-bottom:1.5rem;
+  cursor:pointer;
+}
+
+.fc-card {
+  position:relative;
+  height:220px;
+  transform-style:preserve-3d;
+  transition:transform 0.5s cubic-bezier(.4,0,.2,1);
+}
+
+.fc-card.flipped { transform:rotateY(180deg); }
+
+.fc-face {
+  position:absolute;
+  inset:0;
+  border-radius:var(--radius-lg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  backface-visibility:hidden;
+  border:1.5px solid var(--border);
+  box-shadow:var(--shadow-md);
+  padding:2rem;
+}
+
+.fc-front {
+  background:white;
+}
+
+.fc-back {
+  background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 100%);
+  color:white;
+  transform:rotateY(180deg);
+}
+
+.fc-jp {
+  font-family:'Noto Serif JP',serif;
+  font-size:3.5rem;
+  line-height:1;
+  color:var(--ink);
+  margin-bottom:0.5rem;
+}
+
+.fc-tap-hint { font-size:0.78rem; color:#bbb; margin-top:1rem; }
+
+.fc-rom { font-family:'DM Mono',monospace; font-size:1rem; color:var(--sakura); margin-bottom:0.5rem; }
+.fc-en  { font-size:1.1rem; font-weight:500; color:rgba(255,255,255,0.9); }
+
+.fc-controls {
+  display:flex;
+  gap:0.75rem;
+  margin-bottom:1rem;
+}
+
+.fc-btn {
+  flex:1;
+  padding:0.9rem;
+  border:none;
+  border-radius:var(--radius);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.9rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+
+.fc-btn-wrong { background:#fcebeb; color:#a32d2d; }
+.fc-btn-correct { background:var(--jade-light); color:var(--jade); }
+.fc-btn-wrong:hover { background:#f5d0d0; }
+.fc-btn-correct:hover { background:#b8e8d4; }
+
+.fc-progress {
+  text-align:center;
+  font-size:0.82rem;
+  color:#aaa;
+  margin-bottom:1rem;
+}
+
+.fc-progress-bar {
+  height:6px;
+  background:var(--paper3);
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:1.5rem;
+}
+
+.fc-progress-fill {
+  height:100%;
+  background:var(--sakura);
+  border-radius:10px;
+  transition:width 0.4s;
+}
+
+.fc-speaker-btn {
+  background:none;
+  border:1.5px solid rgba(255,255,255,0.2);
+  color:rgba(255,255,255,0.7);
+  border-radius:8px;
+  padding:0.35rem 0.75rem;
+  font-size:0.78rem;
+  cursor:pointer;
+  margin-top:0.5rem;
+  font-family:'DM Sans',sans-serif;
+  transition:all 0.15s;
+}
+.fc-speaker-btn:hover { border-color:var(--sakura); color:white; }
+
+/* =====================================================================
+   NAV DRAWER (bottom tab on mobile / sidebar hint on desktop)
+   ===================================================================== */
+.map-quick-actions {
+  display:flex;
+  gap:0.75rem;
+  padding:1.5rem 2rem 0;
+  max-width:860px;
+  margin:0 auto;
+  flex-wrap:wrap;
+}
+
+.qa-btn {
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  padding:0.6rem 1.25rem;
+  background:white;
+  border:1.5px solid var(--border);
+  border-radius:var(--radius);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.85rem;
+  font-weight:500;
+  cursor:pointer;
+  transition:all 0.15s;
+  color:var(--ink);
+}
+.qa-btn:hover { border-color:var(--sakura); color:var(--sakura); background:var(--sakura-light); }
+
+/* =====================================================================
+   SPEAK BUTTON (in vocab cards)
+   ===================================================================== */
+.speak-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:0.3rem;
+  margin-top:0.4rem;
+  padding:0.25rem 0.6rem;
+  background:var(--sky-light);
+  border:1px solid rgba(58,111,168,0.2);
+  border-radius:20px;
+  font-size:0.7rem;
+  color:var(--sky);
+  cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  font-weight:500;
+  transition:all 0.15s;
+}
+.speak-btn:hover { background:var(--sky); color:white; }
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+@media(max-width:600px){
+  .splash-features { grid-template-columns:1fr; }
+  .vocab-grid { grid-template-columns:1fr 1fr; }
+  .quiz-options { grid-template-columns:1fr; }
+  .complete-stats { grid-template-columns:1fr 1fr 1fr; }
+  .levels-container { padding:1rem; }
+  .lesson-body { padding:1rem; }
+  .splash-card { padding:2rem 1.5rem; }
+  .map-quick-actions { padding:1rem; }
+  .kana-grid { grid-template-columns:repeat(auto-fill,minmax(60px,1fr)); }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCREEN 1 — HOME / SPLASH
+     ═══════════════════════════════════════════════════════════════ -->
+<div id="screen-home" class="screen active">
+  <div class="splash-card">
+    <span class="splash-kamon">日</span>
+    <div class="splash-title">Nihongo Master</div>
+    <div class="splash-subtitle">日本語マスター</div>
+    <div class="splash-tagline">From Zero to Corporate Fluency — Free, Forever</div>
+
+    <div class="splash-features">
+      <div class="feature-pill"><span class="icon">📖</span> Full textbook content</div>
+      <div class="feature-pill"><span class="icon">🎌</span> Hiragana · Katakana · Kanji</div>
+      <div class="feature-pill"><span class="icon">🤖</span> AI Sensei powered by Gemini</div>
+      <div class="feature-pill"><span class="icon">✍️</span> Writing &amp; typing practice</div>
+      <div class="feature-pill"><span class="icon">⚡</span> Quizzes &amp; flashcards</div>
+      <div class="feature-pill"><span class="icon">💼</span> Business Japanese included</div>
+    </div>
+
+    <div class="splash-levels-preview">
+      <div class="slp-item"><span>🌸</span><span>N5 Beginner</span></div>
+      <div class="slp-item"><span>📘</span><span>N4 Elementary</span></div>
+      <div class="slp-item"><span>🌿</span><span>N3 Intermediate</span></div>
+      <div class="slp-item"><span>⭐</span><span>N2 Upper-Int</span></div>
+      <div class="slp-item"><span>🏮</span><span>N1 Advanced</span></div>
+      <div class="slp-item"><span>💼</span><span>Business JP</span></div>
+    </div>
+
+    <button class="btn-start" onclick="launchCourse()">
+      始めよう &nbsp;—&nbsp; Begin Learning
+    </button>
+
+    <div class="splash-footer-note">
+      30 lessons · 300+ vocabulary words · AI tutor · Kana charts · Flashcards<br>
+      <span style="color:#ccc">No account needed · Progress saved locally</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCREEN 2 — COURSE MAP
+     ═══════════════════════════════════════════════════════════════ -->
+<div id="screen-map" class="screen">
+  <nav class="topnav">
+    <div class="nav-logo">
+      <span class="nav-logo-kanji">日</span>
+      <span class="nav-logo-text">Nihongo Master</span>
+    </div>
+    <div class="nav-right">
+      <div class="streak-chip" id="nav-streak">🔥 0 days</div>
+      <div class="xp-chip" id="nav-xp">⭐ 0 XP</div>
+    </div>
+  </nav>
+
+  <div class="map-hero">
+    <h1>Your Japanese Journey</h1>
+    <p>Complete all 6 levels to reach corporate fluency — N1 &amp; Business Japanese</p>
+    <div class="map-progress-wrap">
+      <div class="map-progress-track">
+        <div class="map-progress-fill" id="map-fill" style="width:0%"></div>
+      </div>
+      <div class="map-progress-label" id="map-pct-label">0% complete</div>
+    </div>
+    <div class="map-stats">
+      <div class="map-stat">
+        <div class="map-stat-num" id="stat-done">0</div>
+        <div class="map-stat-lbl">Lessons Done</div>
+      </div>
+      <div class="map-stat">
+        <div class="map-stat-num" id="stat-xp">0</div>
+        <div class="map-stat-lbl">XP Earned</div>
+      </div>
+      <div class="map-stat">
+        <div class="map-stat-num" id="stat-streak">0</div>
+        <div class="map-stat-lbl">Day Streak</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-quick-actions">
+  <button class="qa-btn" onclick="openKanaChart()">🔤 Kana Chart</button>
+  <button class="qa-btn" onclick="openFlashcards()">🃏 Flashcard Practice</button>
+  <button class="qa-btn" onclick="speakText('にほんご まあすたあ')">🔊 Test TTS Audio</button>
+  <button class="qa-btn" onclick="resetProgress()" style="color:#c0566a">🔄 Reset Progress</button>
+</div>
+<div class="levels-container" id="levelsContainer"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCREEN 3 — LESSON
+     ═══════════════════════════════════════════════════════════════ -->
+<div id="screen-lesson" class="screen">
+  <div class="lesson-topbar">
+    <button class="btn-back" onclick="goToMap()">← Map</button>
+    <div class="lesson-top-progress">
+      <div class="lesson-top-fill" id="lesson-top-fill" style="width:0%"></div>
+    </div>
+    <div class="lesson-xp-label" id="lesson-xp-label">+0 XP</div>
+  </div>
+  <div class="lesson-body" id="lessonBody"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCREEN 4 — COMPLETE
+     ═══════════════════════════════════════════════════════════════ -->
+<div id="screen-complete" class="screen">
+  <div class="complete-card" id="completeCard"></div>
+</div>
+
+<!-- SCREEN 5 — KANA CHART -->
+<div id="screen-kana" class="screen">
+  <nav class="topnav">
+    <button class="btn-back" onclick="goToMap()">← Map</button>
+    <span style="font-weight:600;font-size:1rem">Kana Reference Chart</span>
+    <span style="font-size:0.78rem;color:#aaa">Tap any character to hear it 🔊</span>
+  </nav>
+  <div class="kana-chart-wrap">
+    <div class="kana-tabs">
+      <button class="kana-tab active" onclick="switchKanaTab('hiragana',this)">ひらがな Hiragana</button>
+      <button class="kana-tab" onclick="switchKanaTab('katakana',this)">カタカナ Katakana</button>
+    </div>
+    <div id="kanaChartContent"></div>
+  </div>
+</div>
+
+<!-- SCREEN 6 — FLASHCARD MODE -->
+<div id="screen-flashcard" class="screen">
+  <nav class="topnav">
+    <button class="btn-back" onclick="goToMap()">← Map</button>
+    <span style="font-weight:600">Flashcard Practice</span>
+    <div class="xp-chip" id="fc-xp-chip">⭐ 0 XP</div>
+  </nav>
+  <div class="fc-container" id="fcContainer" style="max-width:480px;width:100%;margin:2rem auto;padding:0 1rem"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     JAVASCRIPT — FULL APP LOGIC
+     ═══════════════════════════════════════════════════════════════ -->
+<script>
+'use strict';
+/* ─────────────────────────────────────────────────────────────────
+   DATA — 6 Levels, 5 Lessons each = 30 lessons total
+   ───────────────────────────────────────────────────────────────── */
+const LEVELS = [
+  {
+    id:0, name:'N5 — Absolute Beginner', nameJP:'初級 N5', icon:'🌸',
+    accentColor:'#b85568', accentBg:'#fce8eb',
+    desc:'Hiragana, Katakana, greetings, numbers, self-introduction, basic sentences',
+    badge:{ bg:'#fce8eb', color:'#b85568' },
+    lessons:[
+      { title:'Hiragana — The First Script',          jp:'ひらがな',     type:'kana'    },
+      { title:'Katakana — Foreign Words',             jp:'カタカナ',     type:'katakana'},
+      { title:'Greetings & Polite Phrases',           jp:'あいさつ',     type:'greet'   },
+      { title:'Numbers & Counting',                   jp:'数字',         type:'numbers' },
+      { title:'Self-Introduction',                    jp:'自己紹介',     type:'jikoshoukai' },
+    ]
+  },
+  {
+    id:1, name:'N4 — Elementary', nameJP:'基礎 N4', icon:'📘',
+    accentColor:'#185fa5', accentBg:'#dde9f7',
+    desc:'Core verbs, particles は が を に, daily vocabulary, shopping, family',
+    badge:{ bg:'#dde9f7', color:'#185fa5' },
+    lessons:[
+      { title:'Essential Verbs & Conjugation',        jp:'動詞の活用',   type:'verbs'   },
+      { title:'Japanese Particles Masterclass',       jp:'助詞',         type:'particles'},
+      { title:'Daily Life Vocabulary',                jp:'日常語彙',     type:'daily'   },
+      { title:'Shopping & Money',                     jp:'買い物',       type:'shopping'},
+      { title:'Family & Relationships',               jp:'家族・人間関係',type:'family'  },
+    ]
+  },
+  {
+    id:2, name:'N3 — Intermediate', nameJP:'中級 N3', icon:'🌿',
+    accentColor:'#0f6e56', accentBg:'#d4ede5',
+    desc:'て-form, conditionals, casual vs polite speech, opinions, reading practice',
+    badge:{ bg:'#d4ede5', color:'#0f6e56' },
+    lessons:[
+      { title:'て-form & Progressive Actions',        jp:'〜ている形',   type:'te_form' },
+      { title:'Conditional Forms: たら・ば・なら',   jp:'条件形',       type:'conditional'},
+      { title:'Casual vs Keigo Speech Levels',        jp:'文体レベル',   type:'speech_levels'},
+      { title:'Expressing Opinions & Emotions',       jp:'意見・感情',   type:'opinions'},
+      { title:'Reading Short Japanese Texts',         jp:'短文読解',     type:'reading' },
+    ]
+  },
+  {
+    id:3, name:'N2 — Upper Intermediate', nameJP:'上中級 N2', icon:'⭐',
+    accentColor:'#854f0b', accentBg:'#faeeda',
+    desc:'Keigo basics, advanced grammar patterns, news vocabulary, compound kanji',
+    badge:{ bg:'#faeeda', color:'#854f0b' },
+    lessons:[
+      { title:'Keigo Intro — Sonkeigo & Kenjōgo',    jp:'敬語入門',     type:'keigo'   },
+      { title:'Advanced Grammar Patterns N2',        jp:'N2文法',       type:'n2grammar'},
+      { title:'News & Media Vocabulary',             jp:'ニュース語彙', type:'news'    },
+      { title:'Compound Kanji & On/Kun Readings',    jp:'漢字複合語',   type:'kanji'   },
+      { title:'Formal Written Japanese',             jp:'書き言葉',     type:'written' },
+    ]
+  },
+  {
+    id:4, name:'N1 — Advanced', nameJP:'上級 N1', icon:'🏮',
+    accentColor:'#533ab7', accentBg:'#eeedfe',
+    desc:'Full keigo mastery, abstract vocabulary, nuanced particles, advanced reading',
+    badge:{ bg:'#eeedfe', color:'#533ab7' },
+    lessons:[
+      { title:'Full Keigo Mastery',                  jp:'完全敬語',     type:'full_keigo'},
+      { title:'Advanced Particles & Nuance',         jp:'助詞の深み',   type:'adv_particles'},
+      { title:'Abstract & Academic Vocabulary',      jp:'抽象語彙',     type:'abstract'},
+      { title:'Classical & Literary Expressions',   jp:'文語表現',     type:'classical'},
+      { title:'Advanced Reading Comprehension',      jp:'上級読解',     type:'adv_reading'},
+    ]
+  },
+  {
+    id:5, name:'Business Japanese', nameJP:'ビジネス日本語', icon:'💼',
+    accentColor:'#18182b', accentBg:'#e8dfd0',
+    desc:'Office culture, business emails, meetings, presentations, job interviews',
+    badge:{ bg:'#18182b', color:'white' },
+    lessons:[
+      { title:'Japanese Office Culture & Hierarchy', jp:'会社文化',     type:'office_culture'},
+      { title:'Business Email Writing',             jp:'ビジネスメール',type:'biz_email'},
+      { title:'Meetings & Presentations',           jp:'会議・プレゼン',type:'meetings'},
+      { title:'Job Interview Japanese',             jp:'就職面接',     type:'interview'},
+      { title:'Client Relations & Omotenashi',      jp:'接客・おもてなし',type:'omotenashi'},
+    ]
+  }
+];
+
+/* ─────────────────────────────────────────────────────────────────
+   LESSON CONTENT DATABASE
+   Every lesson type has: explain, keyPoints, vocab, grammarRows,
+   sentences, quiz, typing
+   ───────────────────────────────────────────────────────────────── */
+const LESSON_DB = {
+
+  kana:{
+    explain:`Hiragana (ひらがな) is the first and most fundamental script of the Japanese writing system. It consists of 46 base characters, each representing a syllable (or mora). Every sound in Japanese can be written in hiragana, making it the absolute foundation of literacy. Children learn hiragana before any other script. As a Japanese learner, mastering hiragana unlocks your ability to read furigana (pronunciation guides above kanji), children's books, menus, and essentially all learning materials.`,
+    keyPoints:['46 base characters total','Each character = one syllable','Used for native Japanese words & grammar','Learned before katakana & kanji'],
+    vocab:[
+      {jp:'あ',romaji:'a',en:'vowel A — like "ah"'},
+      {jp:'い',romaji:'i',en:'vowel I — like "ee"'},
+      {jp:'う',romaji:'u',en:'vowel U — like "oo" (short)'},
+      {jp:'え',romaji:'e',en:'vowel E — like "eh"'},
+      {jp:'お',romaji:'o',en:'vowel O — like "oh"'},
+      {jp:'か',romaji:'ka',en:'ka — starts the K-row'},
+      {jp:'き',romaji:'ki',en:'ki — as in "key"'},
+      {jp:'く',romaji:'ku',en:'ku — as in "cool"'},
+      {jp:'さ',romaji:'sa',en:'sa — starts the S-row'},
+      {jp:'な',romaji:'na',en:'na — starts the N-row'},
+      {jp:'は',romaji:'ha',en:'ha — starts the H-row'},
+      {jp:'ま',romaji:'ma',en:'ma — starts the M-row'},
+    ],
+    grammarHeaders:['Character','Romaji','Memory Aid','Example word'],
+    grammarRows:[
+      ['あ','a','Looks like a person sitting with arms out','あお (ao) = blue'],
+      ['い','i','Two vertical strokes = two legs','いぬ (inu) = dog'],
+      ['う','u','A bird with open beak looking up','うみ (umi) = sea'],
+      ['え','e','A cross with a curved hook at bottom','えき (eki) = station'],
+      ['お','o','A circle with a line — "oh" shape','おかあさん (okaasan) = mother'],
+      ['か','ka','Looks like a person kicking','かわ (kawa) = river'],
+      ['き','ki','Like a key shape','きって (kitte) = stamp'],
+    ],
+    sentences:[
+      {jp:'あいうえお',romaji:'a i u e o',en:'The five Japanese vowels (most important sounds to memorise)'},
+      {jp:'かきくけこ',romaji:'ka ki ku ke ko',en:'The K-row — five syllables in sequence'},
+      {jp:'いぬは かわいい',romaji:'inu wa kawaii',en:'The dog is cute (uses hiragana for all words)'},
+    ],
+    quiz:[
+      {display:'あ',q:'This hiragana reads as:',opts:['a','i','u','e'],ans:0},
+      {display:'い',q:'This hiragana reads as:',opts:['u','i','a','o'],ans:1},
+      {display:'う',q:'This hiragana reads as:',opts:['e','o','u','a'],ans:2},
+      {display:'か',q:'This hiragana reads as:',opts:['sa','na','ka','ma'],ans:2},
+      {display:'は',q:'This hiragana reads as:',opts:['ha','ma','na','ka'],ans:0},
+    ],
+    typing:[
+      {prompt:'Type the hiragana for vowel "a"',answer:'あ',hint:'a → あ'},
+      {prompt:'Type the hiragana for "i" (ee sound)',answer:'い',hint:'i → い'},
+      {prompt:'Type: inu = dog',answer:'いぬ',hint:'i-nu → いぬ'},
+    ]
+  },
+
+  katakana:{
+    explain:`Katakana (カタカナ) is the second phonetic script of Japanese. It represents the same sounds as hiragana but with angular, sharp shapes. Katakana is used primarily for: (1) foreign loanwords — コーヒー (koohii = coffee), (2) foreign names — マリア (Maria), (3) scientific/technical terms, (4) stylistic emphasis in advertising. In modern Japanese business, especially in technology and global companies, katakana is extremely common. You will see it on menus, product labels, job titles like マネージャー (manager), and in every office email.`,
+    keyPoints:['Same sounds as hiragana, angular shapes','Used for foreign loanwords & names','Essential in business & tech Japanese','Long vowel marked with ー (chōonpu)'],
+    vocab:[
+      {jp:'コーヒー',romaji:'koohii',en:'Coffee (from English)'},
+      {jp:'スマートフォン',romaji:'sumaatofon',en:'Smartphone'},
+      {jp:'メール',romaji:'meeru',en:'Email / Mail'},
+      {jp:'ミーティング',romaji:'miitingu',en:'Meeting'},
+      {jp:'プレゼンテーション',romaji:'purezenteshon',en:'Presentation'},
+      {jp:'マネージャー',romaji:'maneejaa',en:'Manager'},
+      {jp:'オフィス',romaji:'ofisu',en:'Office'},
+      {jp:'コンピューター',romaji:'konpyuutaa',en:'Computer'},
+      {jp:'パソコン',romaji:'pasokon',en:'Personal computer (PC)'},
+      {jp:'テレビ',romaji:'terebi',en:'Television'},
+      {jp:'レストラン',romaji:'resutoran',en:'Restaurant (from French)'},
+      {jp:'アルバイト',romaji:'arubaito',en:'Part-time job (from German Arbeit)'},
+    ],
+    grammarHeaders:['Katakana','Hiragana equiv.','Romaji','Origin'],
+    grammarRows:[
+      ['ア','あ','a','—'],
+      ['イ','い','i','—'],
+      ['ウ','う','u','—'],
+      ['エ','え','e','—'],
+      ['オ','お','o','—'],
+      ['コーヒー','こーひー','koohii','Coffee (English)'],
+      ['テレビ','てれび','terebi','Television (English)'],
+    ],
+    sentences:[
+      {jp:'コーヒーを一杯ください。',romaji:'Koohii o ippai kudasai.',en:'One cup of coffee, please.'},
+      {jp:'今日はミーティングがあります。',romaji:'Kyou wa miitingu ga arimasu.',en:'There is a meeting today.'},
+      {jp:'このコンピューターは新しいです。',romaji:'Kono konpyuutaa wa atarashii desu.',en:'This computer is new.'},
+    ],
+    quiz:[
+      {display:'メール',q:'What does this mean?',opts:['Meal','Male','Email/Mail','Mile'],ans:2},
+      {display:'オフィス',q:'What does オフィス mean?',opts:['Opera','Offer','Officer','Office'],ans:3},
+      {display:'コンピューター',q:'This katakana word means:',opts:['Camera','Calendar','Computer','Compass'],ans:2},
+      {display:'ミーティング',q:'ミーティング means:',opts:['Eating','Meeting','Reading','Beating'],ans:1},
+      {display:'ー',q:'The katakana symbol ー indicates:',opts:['Pause','New line','Long vowel','Question mark'],ans:2},
+    ],
+    typing:[
+      {prompt:'Write "office" in katakana',answer:'オフィス',hint:'o-fi-su → オフィス'},
+      {prompt:'Write "email/mail" in katakana',answer:'メール',hint:'me-e-ru → メール'},
+      {prompt:'Write "meeting" in katakana',answer:'ミーティング',hint:'mi-i-ti-n-gu → ミーティング'},
+    ]
+  },
+
+  greet:{
+    explain:`Japanese greetings (挨拶 — aisatsu) are more than courtesy — they are the foundation of all social interactions. Japan is a high-context, relationship-driven culture where the WAY you greet someone communicates your respect and social awareness. Formal greetings using ございます (gozaimasu) are essential in any professional setting. In offices, starting the day with おはようございます and ending with お疲れ様でした are non-negotiable workplace rituals.`,
+    keyPoints:['Greetings vary by time of day','Formal (ございます) vs casual forms','Work greetings are ritual — not optional','Bowing accompanies most formal greetings'],
+    vocab:[
+      {jp:'おはようございます',romaji:'ohayou gozaimasu',en:'Good morning (formal)'},
+      {jp:'こんにちは',romaji:'konnichiwa',en:'Hello / Good afternoon'},
+      {jp:'こんばんは',romaji:'konbanwa',en:'Good evening'},
+      {jp:'おやすみなさい',romaji:'oyasuminasai',en:'Good night (formal)'},
+      {jp:'ありがとうございます',romaji:'arigatou gozaimasu',en:'Thank you (formal)'},
+      {jp:'どういたしまして',romaji:'dou itashimashite',en:'You are welcome'},
+      {jp:'すみません',romaji:'sumimasen',en:'Excuse me / I am sorry'},
+      {jp:'はじめまして',romaji:'hajimemashite',en:'Nice to meet you (first meeting)'},
+      {jp:'よろしくおねがいします',romaji:'yoroshiku onegaishimasu',en:'Please treat me well / I look forward to working with you'},
+      {jp:'お疲れ様でした',romaji:'otsukaresama deshita',en:'Thank you for your hard work (end of day)'},
+      {jp:'いただきます',romaji:'itadakimasu',en:'Said before eating (I humbly receive)'},
+      {jp:'ごちそうさまでした',romaji:'gochisousama deshita',en:'Said after eating (thank you for the meal)'},
+    ],
+    grammarHeaders:['Phrase','Reading','Context / When to Use'],
+    grammarRows:[
+      ['おはようございます','ohayou gozaimasu','Any morning greeting — office, shop, school'],
+      ['お疲れ様でした','otsukaresama deshita','End of workday or when a colleague finishes a task'],
+      ['よろしくおねがいします','yoroshiku onegaishimasu','When introduced, starting a project, sending a new email'],
+      ['失礼します','shitsurei shimasu','When entering/leaving a superior\'s office or ending a call'],
+      ['お先に失礼します','osaki ni shitsurei shimasu','Leaving the office before colleagues — shows respect'],
+    ],
+    sentences:[
+      {jp:'はじめまして。田中と申します。よろしくおねがいします。',romaji:'Hajimemashite. Tanaka to moushimasu. Yoroshiku onegaishimasu.',en:'Nice to meet you. My name is Tanaka. I look forward to working with you.'},
+      {jp:'おはようございます。今日もよろしくおねがいします。',romaji:'Ohayou gozaimasu. Kyou mo yoroshiku onegaishimasu.',en:'Good morning. I look forward to working with you again today.'},
+      {jp:'ありがとうございます。助かりました。',romaji:'Arigatou gozaimasu. Tasukarimashita.',en:'Thank you so much. You really helped me.'},
+    ],
+    quiz:[
+      {display:'こんにちは',q:'こんにちは is used:',opts:['In the morning','In the afternoon/daytime','At night','At end of work'],ans:1},
+      {display:'ありがとうございます',q:'What does this phrase express?',opts:['Sorry','Good morning','Thank you','Goodbye'],ans:2},
+      {display:'お疲れ様でした',q:'When do you say お疲れ様でした?',opts:['When arriving at work','After someone finishes work/a task','Before eating','When meeting someone'],ans:1},
+      {display:'よろしくおねがいします',q:'よろしくおねがいします is used when:',opts:['Leaving','Being introduced or starting something together','Eating a meal','Waking up'],ans:1},
+      {display:'失礼します',q:'失礼します literally means:',opts:['Thank you','Excuse my rudeness','Good luck','See you later'],ans:1},
+    ],
+    typing:[
+      {prompt:'Write "thank you" (formal)',answer:'ありがとうございます',hint:'arigatou gozaimasu'},
+      {prompt:'Write "nice to meet you"',answer:'はじめまして',hint:'hajimemashite'},
+      {prompt:'Write "good morning" (formal)',answer:'おはようございます',hint:'ohayou gozaimasu'},
+    ]
+  },
+
+  numbers:{
+    explain:`Japanese uses the Sino-Japanese number system (一、二、三...) for most counting, prices, dates, and quantities. Critically, Japanese groups large numbers by 万 (man = 10,000) — not thousands like in English. So 100,000 is 十万 (juu-man), not "one hundred thousand." This is essential for understanding salaries, business figures, and prices. Japanese also has unique counter words (助数詞 — josūshi) — you attach different words to numbers depending on WHAT you are counting (people, long objects, flat objects, etc.).`,
+    keyPoints:['Numbers group by 万 (10,000) not thousands','Counter words change by item type','Prices use 円 (en = yen)','Dates use 年月日 (year-month-day)'],
+    vocab:[
+      {jp:'一（いち）',romaji:'ichi',en:'1'},
+      {jp:'二（に）',romaji:'ni',en:'2'},
+      {jp:'三（さん）',romaji:'san',en:'3'},
+      {jp:'四（し／よん）',romaji:'shi / yon',en:'4'},
+      {jp:'五（ご）',romaji:'go',en:'5'},
+      {jp:'六（ろく）',romaji:'roku',en:'6'},
+      {jp:'七（しち／なな）',romaji:'shichi / nana',en:'7'},
+      {jp:'八（はち）',romaji:'hachi',en:'8'},
+      {jp:'九（く／きゅう）',romaji:'ku / kyuu',en:'9'},
+      {jp:'十（じゅう）',romaji:'juu',en:'10'},
+      {jp:'百（ひゃく）',romaji:'hyaku',en:'100'},
+      {jp:'千（せん）',romaji:'sen',en:'1,000'},
+    ],
+    grammarHeaders:['Number','Kanji','Reading','Business context'],
+    grammarRows:[
+      ['10,000','万','man','Base unit — 一万 = ¥10,000'],
+      ['100,000','十万','juu-man','Entry-level monthly salary range'],
+      ['300,000','三十万','san-juu-man','Mid-level monthly salary'],
+      ['1,000,000','百万','hyaku-man','Major transaction or annual bonus'],
+      ['100,000,000','億','oku','Company revenue / large contracts'],
+    ],
+    sentences:[
+      {jp:'これはいくらですか？三千五百円です。',romaji:'Kore wa ikura desu ka? Sanzen gohyaku en desu.',en:'How much is this? It is 3,500 yen.'},
+      {jp:'月給は二十五万円です。',romaji:'Gekkyuu wa nijuu-go man en desu.',en:'The monthly salary is 250,000 yen.'},
+      {jp:'今日は2024年4月1日です。',romaji:'Kyou wa nisen-nijuuyon nen shigatsu tsuitachi desu.',en:'Today is April 1st, 2024.'},
+    ],
+    quiz:[
+      {display:'三',q:'What number is 三?',opts:['2','3','4','5'],ans:1},
+      {display:'八',q:'What number is 八 (hachi)?',opts:['6','7','8','9'],ans:2},
+      {display:'百',q:'百 (hyaku) means:',opts:['10','100','1,000','10,000'],ans:1},
+      {display:'万',q:'一万 equals:',opts:['1,000','5,000','10,000','100,000'],ans:2},
+      {display:'円',q:'円 (en) is the Japanese word for:',opts:['Dollar','Euro','Yen','Pound'],ans:2},
+    ],
+    typing:[
+      {prompt:'Write the kanji for 3',answer:'三',hint:'san → 三'},
+      {prompt:'Write the kanji for 100',answer:'百',hint:'hyaku → 百'},
+      {prompt:'Write 10,000 in kanji',answer:'万',hint:'man → 万'},
+    ]
+  },
+
+  jikoshoukai:{
+    explain:`自己紹介 (jikoshoukai) — self-introduction — is one of the most important Japanese skills you will ever learn. Whether you are meeting a teacher, joining a company, attending a networking event, or making friends, you will be expected to deliver a clear, polite self-introduction. The basic formula follows a fixed structure: name → origin/background → current role → closing with よろしくおねがいします. In business settings, your introduction is a first impression that sets the tone for the entire relationship.`,
+    keyPoints:['Fixed polite structure expected','Always end with よろしくおねがいします','Use と申します (to moushimasu) for your name (formal)','Keep it clear and not too long'],
+    vocab:[
+      {jp:'名前（なまえ）',romaji:'namae',en:'Name'},
+      {jp:'〜と申します',romaji:'〜to moushimasu',en:'My name is 〜 (very formal)'},
+      {jp:'〜と言います',romaji:'〜to iimasu',en:'My name is 〜 (standard)'},
+      {jp:'出身（しゅっしん）',romaji:'shusshin',en:'Place of origin / hometown'},
+      {jp:'仕事（しごと）',romaji:'shigoto',en:'Work / Job'},
+      {jp:'会社（かいしゃ）',romaji:'kaisha',en:'Company'},
+      {jp:'専門（せんもん）',romaji:'senmon',en:'Specialty / Major field'},
+      {jp:'趣味（しゅみ）',romaji:'shumi',en:'Hobby / Interest'},
+      {jp:'どうぞよろしく',romaji:'douzo yoroshiku',en:'Please treat me well (friendly)'},
+    ],
+    grammarHeaders:['Phrase template','Reading','Meaning / Use'],
+    grammarRows:[
+      ['〜と申します','〜 to moushimasu','My name is 〜 (formal business)'],
+      ['〜から来ました','〜 kara kimashita','I came from 〜 / I am from 〜'],
+      ['〜に勤めています','〜 ni tsutomete imasu','I work at 〜 (company name)'],
+      ['〜を専攻しました','〜 o senkou shimashita','I majored in 〜'],
+      ['趣味は〜です','shumi wa 〜 desu','My hobby is 〜'],
+    ],
+    sentences:[
+      {jp:'はじめまして。山田花子と申します。東京出身です。現在、ABC商事に勤めております。どうぞよろしくおねがいいたします。',romaji:'Hajimemashite. Yamada Hanako to moushimasu. Toukyou shusshin desu. Genzai, ABC Shouji ni tsutomete orimasu. Douzo yoroshiku onegai itashimasu.',en:'Nice to meet you. My name is Yamada Hanako. I am from Tokyo. I currently work at ABC Trading Company. I look forward to your acquaintance.'},
+      {jp:'趣味は読書と料理です。',romaji:'Shumi wa dokusho to ryouri desu.',en:'My hobbies are reading and cooking.'},
+    ],
+    quiz:[
+      {display:'自己紹介',q:'自己紹介 (jikoshoukai) means:',opts:['Greeting','Self-introduction','Business card','Meeting'],ans:1},
+      {display:'と申します',q:'〜と申します is used for:',opts:['Asking a question','Saying your name (formal)','Saying goodbye','Apologising'],ans:1},
+      {display:'出身',q:'出身 (shusshin) means:',opts:['Hobby','Workplace','Origin/hometown','Major field'],ans:2},
+      {display:'趣味',q:'趣味 (shumi) means:',opts:['Job','Specialty','Family','Hobby'],ans:3},
+    ],
+    typing:[
+      {prompt:'Write "self-introduction" in Japanese',answer:'自己紹介',hint:'ji-ko-shou-kai'},
+      {prompt:'Write "hobby/interest"',answer:'趣味',hint:'shumi → 趣味'},
+    ]
+  },
+
+  verbs:{
+    explain:`Japanese verbs are highly regular and conjugate based on three groups: Group 1 (う-verbs / godan), Group 2 (る-verbs / ichidan), and Group 3 (irregular: する and くる). The polite present form adds ます (masu), negative adds ません (masen), and past adds ました (mashita). Critically, the verb ALWAYS comes at the end of the sentence — this is a fundamental difference from English that takes consistent practice to internalise.`,
+    keyPoints:['Verb always at end of sentence','3 verb groups: う-verbs, る-verbs, irregulars','Masu form = polite present/future','All groups conjugate similarly in masu form'],
+    vocab:[
+      {jp:'食べます',romaji:'tabemasu',en:'eat (polite present)'},
+      {jp:'飲みます',romaji:'nomimasu',en:'drink'},
+      {jp:'行きます',romaji:'ikimasu',en:'go'},
+      {jp:'来ます',romaji:'kimasu',en:'come'},
+      {jp:'見ます',romaji:'mimasu',en:'see / watch'},
+      {jp:'聞きます',romaji:'kikimasu',en:'listen / ask'},
+      {jp:'話します',romaji:'hanashimasu',en:'speak / talk'},
+      {jp:'書きます',romaji:'kakimasu',en:'write'},
+      {jp:'読みます',romaji:'yomimasu',en:'read'},
+      {jp:'します',romaji:'shimasu',en:'do (irregular)'},
+      {jp:'働きます',romaji:'hatarakimasu',en:'work'},
+      {jp:'休みます',romaji:'yasumimasu',en:'rest / take a day off'},
+    ],
+    grammarHeaders:['Form','Ending','Example (食べる)','Meaning'],
+    grammarRows:[
+      ['Polite present / future','〜ます','食べます (tabemasu)','eat / will eat'],
+      ['Polite negative','〜ません','食べません (tabemasen)','do not eat'],
+      ['Polite past','〜ました','食べました (tabemashita)','ate'],
+      ['Polite past negative','〜ませんでした','食べませんでした','did not eat'],
+      ['て-form (connector)','〜て','食べて (tabete)','eating (and then…)'],
+    ],
+    sentences:[
+      {jp:'毎朝、ご飯を食べます。',romaji:'Mai asa, gohan o tabemasu.',en:'I eat rice every morning.'},
+      {jp:'昨日、会社に行きませんでした。',romaji:'Kinou, kaisha ni ikimasen deshita.',en:'I did not go to the office yesterday.'},
+      {jp:'日本語を毎日勉強します。',romaji:'Nihongo o mainichi benkyou shimasu.',en:'I study Japanese every day.'},
+    ],
+    quiz:[
+      {display:'食べます',q:'食べます (tabemasu) means:',opts:['drink','sleep','eat','walk'],ans:2},
+      {display:'行きません',q:'行きません (ikimasen) means:',opts:['I go','I went','I will go','I do not go'],ans:3},
+      {display:'話しました',q:'話しました (hanashimashita) means:',opts:['I speak','I spoke','I will speak','I do not speak'],ans:1},
+      {display:'〜ます',q:'The 〜ます ending makes a verb:',opts:['Casual present','Polite present/future','Polite past','Negative'],ans:1},
+      {display:'します',q:'します (shimasu) is the polite form of:',opts:['行く (go)','来る (come)','する (do)','食べる (eat)'],ans:2},
+    ],
+    typing:[
+      {prompt:'Write "eat" in polite Japanese',answer:'食べます',hint:'ta-be-ma-su → 食べます'},
+      {prompt:'Write "I will go" (polite)',answer:'行きます',hint:'i-ki-ma-su → 行きます'},
+    ]
+  },
+
+  particles:{
+    explain:`Particles (助詞 — joshi) are the grammar backbone of Japanese. Unlike English, which uses word order to show grammatical role, Japanese uses particles — small words attached after nouns and pronouns — to indicate who does what to whom and where. Mastering particles は (wa), が (ga), を (wo), に (ni), で (de), と (to), から (kara), まで (made), and も (mo) is THE most critical step in building natural Japanese sentences.`,
+    keyPoints:['Particles follow the word they mark','は (wa) = topic marker','を (wo) = direct object marker','に (ni) = direction, location of existence, time'],
+    vocab:[
+      {jp:'は',romaji:'wa',en:'Topic marker — "as for X"'},
+      {jp:'が',romaji:'ga',en:'Subject marker — identifies who/what does action'},
+      {jp:'を',romaji:'wo / o',en:'Object marker — marks what the verb acts on'},
+      {jp:'に',romaji:'ni',en:'Direction / location of existence / time'},
+      {jp:'で',romaji:'de',en:'Location of action / means / instrument'},
+      {jp:'と',romaji:'to',en:'"And" between nouns / "with" (together)'},
+      {jp:'から',romaji:'kara',en:'From (start point of time or place)'},
+      {jp:'まで',romaji:'made',en:'Until / up to (end point)'},
+      {jp:'も',romaji:'mo',en:'"Also / too" — replaces は or が'},
+      {jp:'の',romaji:'no',en:'Possessive — like "\'s" in English'},
+    ],
+    grammarHeaders:['Particle','Role','Example sentence','Translation'],
+    grammarRows:[
+      ['は (wa)','Topic marker','私は学生です','I am a student (as for me…)'],
+      ['が (ga)','Subject marker','猫が好きです','I like cats (cats are liked)'],
+      ['を (wo)','Object marker','水を飲みます','I drink water'],
+      ['に (ni)','Direction','東京に行きます','I go to Tokyo'],
+      ['に (ni)','Time','月曜日に会います','We meet on Monday'],
+      ['で (de)','Location of action','図書館で勉強します','I study at the library'],
+      ['と (to)','With','友達と映画を見ます','I watch a movie with friends'],
+    ],
+    sentences:[
+      {jp:'私は毎朝コーヒーを飲みます。',romaji:'Watashi wa mai asa koohii o nomimasu.',en:'I drink coffee every morning.'},
+      {jp:'東京から大阪まで新幹線で行きます。',romaji:'Toukyou kara Oosaka made Shinkansen de ikimasu.',en:'I go from Tokyo to Osaka by Shinkansen.'},
+      {jp:'田中さんと会議室で話しました。',romaji:'Tanaka-san to kaigishitsu de hanashimashita.',en:'I spoke with Mr. Tanaka in the meeting room.'},
+    ],
+    quiz:[
+      {display:'は',q:'The particle は (wa) marks the:',opts:['Object','Verb','Topic','Location'],ans:2},
+      {display:'を',q:'The particle を (wo) marks the:',opts:['Topic','Direct object','Direction','Subject'],ans:1},
+      {display:'で',q:'学校で勉強します — で indicates:',opts:['Direction','Topic','Location of action','Time'],ans:2},
+      {display:'に',q:'東京に行きます — に indicates:',opts:['Topic','Destination/direction','Possession','Means'],ans:1},
+      {display:'と',q:'友達と行きます — と means:',opts:['Because','From','Until','With/and'],ans:3},
+    ],
+    typing:[
+      {prompt:'Write the particle for "direct object"',answer:'を',hint:'wo/o → を'},
+      {prompt:'Write the topic particle',answer:'は',hint:'wa → は'},
+    ]
+  },
+
+  daily:{
+    explain:`日常語彙 (nichijou goi — daily vocabulary) covers the essential words for navigating everyday life in Japan. From supermarkets to trains, from talking about time to describing places — these are the words you will use every single day. Focus especially on time expressions, location words, and adjectives, as they allow you to construct a vast number of sentences with minimal grammar knowledge.`,
+    keyPoints:['Time words essential for planning','Location words combine with に and で','い-adjectives and な-adjectives behave differently','Counters needed for quantity expressions'],
+    vocab:[
+      {jp:'今日（きょう）',romaji:'kyou',en:'Today'},
+      {jp:'明日（あした）',romaji:'ashita',en:'Tomorrow'},
+      {jp:'昨日（きのう）',romaji:'kinou',en:'Yesterday'},
+      {jp:'今（いま）',romaji:'ima',en:'Now'},
+      {jp:'朝（あさ）',romaji:'asa',en:'Morning'},
+      {jp:'昼（ひる）',romaji:'hiru',en:'Noon / daytime'},
+      {jp:'夜（よる）',romaji:'yoru',en:'Night / evening'},
+      {jp:'駅（えき）',romaji:'eki',en:'Train station'},
+      {jp:'電車（でんしゃ）',romaji:'densha',en:'Train (electric)'},
+      {jp:'スーパー',romaji:'suupaa',en:'Supermarket'},
+      {jp:'病院（びょういん）',romaji:'byouin',en:'Hospital'},
+      {jp:'近い（ちかい）',romaji:'chikai',en:'Near / close'},
+    ],
+    grammarHeaders:['Expression','Reading','Meaning'],
+    grammarRows:[
+      ['〜時（じ）に','〜ji ni','At 〜 o\'clock (time particle に)'],
+      ['〜分（ふん）','〜fun/pun','Minutes (counter for minutes)'],
+      ['〜から〜まで','〜kara〜made','From 〜 until 〜 (time or place)'],
+      ['どこですか','doko desu ka','Where is it? (location question)'],
+      ['〜はどこですか','〜wa doko desu ka','Where is 〜? (asking for location)'],
+    ],
+    sentences:[
+      {jp:'今日の会議は午後2時からです。',romaji:'Kyou no kaigi wa gogo niji kara desu.',en:'Today\'s meeting is from 2 PM.'},
+      {jp:'駅はここから近いですか？',romaji:'Eki wa koko kara chikai desu ka?',en:'Is the station close from here?'},
+      {jp:'昨日、スーパーで野菜を買いました。',romaji:'Kinou, suupaa de yasai o kaimashita.',en:'Yesterday I bought vegetables at the supermarket.'},
+    ],
+    quiz:[
+      {display:'昨日',q:'昨日 (kinou) means:',opts:['Today','Tomorrow','Yesterday','Now'],ans:2},
+      {display:'駅',q:'駅 (eki) means:',opts:['Airport','Train station','Bus stop','Hospital'],ans:1},
+      {display:'朝',q:'朝 (asa) means:',opts:['Night','Afternoon','Morning','Evening'],ans:2},
+      {display:'近い',q:'近い (chikai) means:',opts:['Far','Old','Near/Close','New'],ans:2},
+    ],
+    typing:[
+      {prompt:'Write "today" in Japanese',answer:'今日',hint:'kyou → 今日'},
+      {prompt:'Write "train station"',answer:'駅',hint:'eki → 駅'},
+    ]
+  },
+
+  shopping:{
+    explain:`Shopping in Japan is a full language experience. Prices are always in 円 (yen), shop staff will speak to you in polite Japanese (〜でございます level), and you must know how to ask prices (いくらですか), quantities, and how to politely decline or request things. Japanese shops have very specific etiquette: you do not hand money directly to the cashier (use the tray), and staff will often say いらっしゃいませ when you enter.`,
+    keyPoints:['いくら = how much (price)','〜をください = please give me 〜','Counters: 一つ・二つ for objects','Always use the money tray, not hand-to-hand'],
+    vocab:[
+      {jp:'いくらですか',romaji:'ikura desu ka',en:'How much is it?'},
+      {jp:'〜円（えん）',romaji:'〜en',en:'〜 yen (price)'},
+      {jp:'〜をください',romaji:'〜wo kudasai',en:'Please give me 〜 / I would like 〜'},
+      {jp:'高い（たかい）',romaji:'takai',en:'Expensive'},
+      {jp:'安い（やすい）',romaji:'yasui',en:'Cheap / Affordable'},
+      {jp:'お釣り（おつり）',romaji:'otsuri',en:'Change (money returned)'},
+      {jp:'レシート',romaji:'reshiito',en:'Receipt'},
+      {jp:'袋（ふくろ）',romaji:'fukuro',en:'Bag'},
+      {jp:'一つ（ひとつ）',romaji:'hitotsu',en:'One item (native counter)'},
+      {jp:'二つ（ふたつ）',romaji:'futatsu',en:'Two items'},
+      {jp:'試着（しちゃく）',romaji:'shichaku',en:'Trying on clothes'},
+      {jp:'セール',romaji:'seeru',en:'Sale / Discount'},
+    ],
+    grammarHeaders:['Pattern','Reading','Usage example'],
+    grammarRows:[
+      ['〜をください','〜wo kudasai','コーヒーをください = Coffee, please'],
+      ['〜はいくらですか','〜wa ikura desu ka','これはいくらですか = How much is this?'],
+      ['〜枚（まい）','〜mai','Counter for flat things: 2枚 = 2 sheets / 2 tickets'],
+      ['〜本（ほん）','〜hon','Counter for long thin things: 3本 = 3 bottles / pens'],
+      ['〜個（こ）','〜ko','Counter for small objects generally'],
+    ],
+    sentences:[
+      {jp:'すみません、これはいくらですか？',romaji:'Sumimasen, kore wa ikura desu ka?',en:'Excuse me, how much is this?'},
+      {jp:'少し高いですね。もう少し安いのはありますか？',romaji:'Sukoshi takai desu ne. Mou sukoshi yasui no wa arimasu ka?',en:'It\'s a little expensive. Do you have something a bit cheaper?'},
+      {jp:'これをふたつください。',romaji:'Kore o futatsu kudasai.',en:'I\'ll take two of these please.'},
+    ],
+    quiz:[
+      {display:'いくら',q:'いくら (ikura) asks about:',opts:['Color','Size','Price','Weight'],ans:2},
+      {display:'高い',q:'高い (takai) means:',opts:['Cheap','Heavy','Expensive','Light'],ans:2},
+      {display:'お釣り',q:'お釣り (otsuri) means:',opts:['Receipt','Change (money)','Bag','Tax'],ans:1},
+      {display:'〜をください',q:'〜をください is used to:',opts:['Ask the price','Refuse something','Request/order something','Say thank you'],ans:2},
+    ],
+    typing:[
+      {prompt:'Write "how much is it?"',answer:'いくらですか',hint:'ikura desu ka'},
+      {prompt:'Write "receipt" (katakana)',answer:'レシート',hint:'reshiito → レシート'},
+    ]
+  },
+
+  family:{
+    explain:`Japanese has two sets of family vocabulary: one for YOUR OWN family (humble/plain terms) and one for SOMEONE ELSE'S family (honorific terms). This distinction is crucial — calling someone else's mother お母さん (okaasan) is correct and polite, but when referring to your own mother to someone else, you must use 母 (haha) to show humility. This principle of in-group (内 — uchi) vs out-group (外 — soto) is a core cultural concept that extends far beyond family vocabulary.`,
+    keyPoints:['Two sets: own family (humble) vs others\' family (honorific)','母 (haha) = my mother / お母さん (okaasan) = your mother','This uchi/soto distinction appears throughout Japanese culture','Never use honorific terms for your own family to outsiders'],
+    vocab:[
+      {jp:'父（ちち）',romaji:'chichi',en:'My father (humble)'},
+      {jp:'お父さん（おとうさん）',romaji:'otousan',en:'Your/someone\'s father (honorific)'},
+      {jp:'母（はは）',romaji:'haha',en:'My mother (humble)'},
+      {jp:'お母さん（おかあさん）',romaji:'okaasan',en:'Your/someone\'s mother (honorific)'},
+      {jp:'兄（あに）',romaji:'ani',en:'My older brother (humble)'},
+      {jp:'お兄さん（おにいさん）',romaji:'oniisan',en:'Your older brother (honorific)'},
+      {jp:'妹（いもうと）',romaji:'imouto',en:'My younger sister (humble)'},
+      {jp:'妹さん（いもうとさん）',romaji:'imoutosan',en:'Your younger sister (honorific)'},
+      {jp:'家族（かぞく）',romaji:'kazoku',en:'Family'},
+      {jp:'兄弟（きょうだい）',romaji:'kyoudai',en:'Siblings'},
+    ],
+    grammarHeaders:['Relation','My family (humble)','Others\' family (honorific)'],
+    grammarRows:[
+      ['Father','父 (chichi)','お父さん (otousan)'],
+      ['Mother','母 (haha)','お母さん (okaasan)'],
+      ['Older brother','兄 (ani)','お兄さん (oniisan)'],
+      ['Older sister','姉 (ane)','お姉さん (oneesan)'],
+      ['Younger brother','弟 (otouto)','弟さん (otoutosan)'],
+      ['Younger sister','妹 (imouto)','妹さん (imoutosan)'],
+    ],
+    sentences:[
+      {jp:'私の母は東京に住んでいます。',romaji:'Watashi no haha wa Toukyou ni sunde imasu.',en:'My mother lives in Tokyo.'},
+      {jp:'田中さんのお父さんはお元気ですか？',romaji:'Tanaka-san no otousan wa ogenki desu ka?',en:'How is your father doing, Mr. Tanaka?'},
+      {jp:'兄弟は二人います。兄と妹です。',romaji:'Kyoudai wa futari imasu. Ani to imouto desu.',en:'I have two siblings — an older brother and a younger sister.'},
+    ],
+    quiz:[
+      {display:'母',q:'母 (haha) refers to:',opts:['Others\' mother','My own mother','An older woman','Grandmother'],ans:1},
+      {display:'お父さん',q:'お父さん (otousan) is used for:',opts:['Your own father (to outsiders)','Someone else\'s father','Any old man','Grandfather'],ans:1},
+      {display:'兄弟',q:'兄弟 (kyoudai) means:',opts:['Parents','Siblings','Children','Family'],ans:1},
+      {display:'家族',q:'家族 (kazoku) means:',opts:['House','Relative','Family','Ancestor'],ans:2},
+    ],
+    typing:[
+      {prompt:'Write "family"',answer:'家族',hint:'kazoku → 家族'},
+      {prompt:'Write "my mother" (humble)',answer:'母',hint:'haha → 母'},
+    ]
+  },
+
+  te_form:{
+    explain:`The て-form (te-form) is one of the most versatile and important grammatical structures in Japanese. It is formed by conjugating a verb, and it is used to: (1) connect sequential actions ("I ate and then went"), (2) make requests (〜てください = "please do 〜"), (3) express ongoing actions with いる (〜ています = "is doing 〜"), (4) ask for permission (〜てもいいですか = "may I 〜?"), and (5) express prohibition (〜てはいけません = "must not 〜"). The て-form is a gateway structure that unlocks dozens of grammar patterns.`,
+    keyPoints:['て-form connects actions sequentially','〜ています = progressive (currently doing)','〜てください = please do (request)','て-form rules differ by verb group'],
+    vocab:[
+      {jp:'食べています',romaji:'tabete imasu',en:'(currently) eating'},
+      {jp:'働いています',romaji:'hataraite imasu',en:'(currently) working'},
+      {jp:'〜てください',romaji:'〜te kudasai',en:'Please do 〜 (request)'},
+      {jp:'〜てもいいですか',romaji:'〜te mo ii desu ka',en:'May I 〜? (asking permission)'},
+      {jp:'〜てはいけません',romaji:'〜te wa ikemasen',en:'Must not 〜 (prohibition)'},
+      {jp:'〜てから',romaji:'〜te kara',en:'After doing 〜 (then next action)'},
+      {jp:'〜ている',romaji:'〜te iru',en:'Progressive / habitual action'},
+    ],
+    grammarHeaders:['Verb group','Dictionary form','て-form rule','Example'],
+    grammarRows:[
+      ['Group 1 (く)','書く (kaku)','く→いて','書いて (kaite)'],
+      ['Group 1 (む/ぬ/ぶ)','飲む (nomu)','む→んで','飲んで (nonde)'],
+      ['Group 1 (す)','話す (hanasu)','す→して','話して (hanashite)'],
+      ['Group 2 (る-verbs)','食べる (taberu)','る→て','食べて (tabete)'],
+      ['Group 3 (irregular)','する (suru)','→して','して (shite)'],
+      ['Group 3 (irregular)','来る (kuru)','→来て','来て (kite)'],
+    ],
+    sentences:[
+      {jp:'今、レポートを書いています。',romaji:'Ima, repooto o kaite imasu.',en:'I am currently writing a report.'},
+      {jp:'手を洗ってから、ご飯を食べます。',romaji:'Te o aratte kara, gohan o tabemasu.',en:'After washing my hands, I will eat.'},
+      {jp:'ここでタバコを吸ってはいけません。',romaji:'Koko de tabako o sutte wa ikemasen.',en:'You must not smoke here.'},
+    ],
+    quiz:[
+      {display:'〜ています',q:'〜ています indicates:',opts:['Past action','Future plan','Ongoing/progressive action','Negative action'],ans:2},
+      {display:'〜てください',q:'〜てください is used to make a:',opts:['Question','Request/polite command','Permission request','Prohibition'],ans:1},
+      {display:'食べて',q:'食べて is the て-form of:',opts:['飲む (drink)','行く (go)','食べる (eat)','来る (come)'],ans:2},
+      {display:'〜てから',q:'〜てから means:',opts:['While doing 〜','Because of 〜','After doing 〜','Instead of 〜'],ans:2},
+    ],
+    typing:[
+      {prompt:'Write "am currently eating"',answer:'食べています',hint:'tabete imasu → 食べています'},
+      {prompt:'Write "please write" (request)',answer:'書いてください',hint:'kaite kudasai → 書いてください'},
+    ]
+  },
+
+  conditional:{
+    explain:`Japanese has several conditional forms, each with nuanced differences. 〜たら is the most versatile (if/when 〜 happened/happens). 〜ば focuses on conditions where if X then certainly Y. 〜なら is context-sensitive ("if that is the case / given that"). 〜と is used for natural or inevitable results. Choosing the right conditional shows linguistic sophistication. N3 level mastery requires understanding these distinctions and using them in speech.`,
+    keyPoints:['たら = most general "if/when" conditional','ば = emphasises the condition as sufficient','なら = "given that" — based on heard information','と = natural / inevitable result'],
+    vocab:[
+      {jp:'〜たら',romaji:'〜tara',en:'If / when (general conditional)'},
+      {jp:'〜ば',romaji:'〜ba',en:'If (emphatic condition → result)'},
+      {jp:'〜なら',romaji:'〜nara',en:'If that is the case / given that'},
+      {jp:'〜と',romaji:'〜to',en:'When / if (natural/inevitable result)'},
+      {jp:'もし',romaji:'moshi',en:'If (hypothetical opener, used with tara/ba)'},
+      {jp:'〜ても',romaji:'〜te mo',en:'Even if / even though'},
+    ],
+    grammarHeaders:['Form','How to make it','Best used for','Example'],
+    grammarRows:[
+      ['〜たら','Past form + ら','Hypothetical, sequential IF','雨が降ったら、家にいます (If it rains, I\'ll stay home)'],
+      ['〜ば','Special conjugation','Strong condition → result','早く来れば、間に合う (If you come early, you\'ll make it)'],
+      ['〜なら','Plain form + なら','Responding to info/context','日本語を話すなら、敬語も大切 (If you speak Japanese, keigo is important)'],
+      ['〜と','Plain non-past + と','Natural, automatic results','右に行くと、駅があります (If you go right, there is a station)'],
+    ],
+    sentences:[
+      {jp:'時間があったら、映画を見ましょう。',romaji:'Jikan ga attara, eiga o mimashou.',en:'If we have time, let\'s watch a movie.'},
+      {jp:'もし日本に行くなら、京都は絶対おすすめです。',romaji:'Moshi Nihon ni iku nara, Kyouto wa zettai osusume desu.',en:'If you\'re going to Japan, Kyoto is absolutely recommended.'},
+      {jp:'この道をまっすぐ行くと、公園があります。',romaji:'Kono michi o massugu iku to, kouen ga arimasu.',en:'If you go straight down this road, there is a park.'},
+    ],
+    quiz:[
+      {display:'〜たら',q:'〜たら is best for:',opts:['Inevitable results','Natural conditions','General "if/when" hypothetical','Context-based "given that"'],ans:2},
+      {display:'〜と',q:'〜と is used for:',opts:['Hypothetical plans','Natural/automatic results','Context-dependent if','Strong conditions'],ans:1},
+      {display:'もし',q:'もし (moshi) is used before:',opts:['Commands','Hypothetical conditionals','Past events','Direct quotes'],ans:1},
+      {display:'〜ても',q:'〜ても means:',opts:['Because','Even if / even though','After doing','Before doing'],ans:1},
+    ],
+    typing:[
+      {prompt:'Write "if that is the case" conditional',answer:'なら',hint:'nara → なら'},
+      {prompt:'Write "even if" form',answer:'ても',hint:'te mo → ても'},
+    ]
+  },
+
+  speech_levels:{
+    explain:`Japanese has distinct speech levels that are not optional — choosing the wrong level is a significant social error. The main levels are: 丁寧語 (teineigo — polite, using です・ます), 敬語 (keigo — respectful, used with superiors), and 普通体 (futsuutai — plain/casual form, used with close friends and family). At work, you should always use 丁寧語 as a minimum. With direct superiors, clients, or customers, you must use 敬語. Plain form is ONLY appropriate with very close friends, family, or in casual writing.`,
+    keyPoints:['Plain form: close friends & family only','Teineigo (です・ます): default workplace level','Keigo: superiors, clients, customers','Mixing levels incorrectly is a serious social mistake'],
+    vocab:[
+      {jp:'丁寧語（ていねいご）',romaji:'teineigo',en:'Polite speech — です・ます forms'},
+      {jp:'尊敬語（そんけいご）',romaji:'sonkeigo',en:'Respectful language — for superiors'},
+      {jp:'謙譲語（けんじょうご）',romaji:'kenjougo',en:'Humble language — for yourself'},
+      {jp:'普通体（ふつうたい）',romaji:'futsuutai',en:'Plain/casual form'},
+      {jp:'〜でございます',romaji:'〜de gozaimasu',en:'Very formal "is" — highest politeness'},
+      {jp:'いらっしゃいます',romaji:'irasshaimasu',en:'Respectful "is/are/exists" (for others)'},
+    ],
+    grammarHeaders:['Action','Plain form','Polite (です・ます)','Respectful (sonkeigo)'],
+    grammarRows:[
+      ['to be / exist','いる/ある','います/あります','いらっしゃいます'],
+      ['to eat','食べる','食べます','召し上がります (meshiagarimasu)'],
+      ['to say','言う','言います','おっしゃいます (osshaimasu)'],
+      ['to go','行く','行きます','いらっしゃいます'],
+      ['to know','知っている','知っています','ご存知です (gozonji desu)'],
+    ],
+    sentences:[
+      {jp:'（普通体）明日、何する？',romaji:'Ashita, nani suru? [plain]',en:'What are you doing tomorrow? (casual — friends only)'},
+      {jp:'（丁寧語）明日、何をしますか？',romaji:'Ashita, nani o shimasu ka? [polite]',en:'What will you do tomorrow? (polite — workplace default)'},
+      {jp:'（敬語）明日はどのようなご予定でいらっしゃいますか？',romaji:'Ashita wa dono you na go-yotei de irasshaimasu ka? [keigo]',en:'What plans do you have for tomorrow? (keigo — for client or senior)'},
+    ],
+    quiz:[
+      {display:'丁寧語',q:'丁寧語 (teineigo) is used:',opts:['Only with close friends','As the default workplace level','Only with clients','Never in modern Japanese'],ans:1},
+      {display:'いらっしゃいます',q:'いらっしゃいます is the respectful form of:',opts:['食べる (eat)','行く/いる (go/be)','言う (say)','書く (write)'],ans:1},
+      {display:'謙譲語',q:'謙譲語 (kenjougo) is used to:',opts:['Elevate others','Humble yourself','Speak casually','Speak to children'],ans:1},
+      {display:'普通体',q:'Plain form (普通体) is appropriate with:',opts:['Boss','Client','New colleague','Close friends'],ans:3},
+    ],
+    typing:[
+      {prompt:'Write "polite speech" in Japanese',answer:'丁寧語',hint:'tei-nei-go → 丁寧語'},
+      {prompt:'Write "respectful language" (for superiors)',answer:'尊敬語',hint:'son-kei-go → 尊敬語'},
+    ]
+  },
+
+  opinions:{
+    explain:`Expressing opinions, feelings, and emotions in Japanese requires specific grammar patterns. Japanese culture values indirect expression and maintaining harmony (和 — wa), so opinions are often softened with expressions like 〜と思います (I think that 〜) or 〜ではないでしょうか (don't you think 〜?). Direct assertions like "X is wrong" are culturally rare. Learning hedged opinion expressions is as important as the vocabulary itself.`,
+    keyPoints:['〜と思います = "I think that 〜"','Opinions are often hedged/indirect','Emotional vocabulary uses い and な adjectives','Body-sensation words describe emotion physically'],
+    vocab:[
+      {jp:'〜と思います',romaji:'〜to omoimasu',en:'I think that 〜'},
+      {jp:'〜と感じます',romaji:'〜to kanjimasu',en:'I feel that 〜'},
+      {jp:'嬉しい（うれしい）',romaji:'ureshii',en:'Happy / Glad'},
+      {jp:'悲しい（かなしい）',romaji:'kanashii',en:'Sad'},
+      {jp:'怖い（こわい）',romaji:'kowai',en:'Scary / Afraid'},
+      {jp:'驚く（おどろく）',romaji:'odoroku',en:'To be surprised'},
+      {jp:'困る（こまる）',romaji:'komaru',en:'To be in trouble / troubled'},
+      {jp:'〜かもしれません',romaji:'〜kamoshiremasen',en:'It might be / perhaps 〜'},
+      {jp:'〜でしょう',romaji:'〜deshou',en:'Probably / I suppose 〜'},
+      {jp:'〜はずです',romaji:'〜hazu desu',en:'Should be / is expected to be 〜'},
+    ],
+    grammarHeaders:['Pattern','Usage','Example'],
+    grammarRows:[
+      ['〜と思います','Expressing a personal opinion','それは難しいと思います = I think that is difficult'],
+      ['〜かもしれません','Expressing uncertainty/possibility','明日、雨かもしれません = It might rain tomorrow'],
+      ['〜でしょう','Polite supposition','もう知っているでしょう = You probably already know'],
+      ['〜はずです','Logical expectation','彼は来るはずです = He should come (is expected to)'],
+      ['〜ではないでしょうか','Indirect suggestion/opinion','もっと時間が必要ではないでしょうか = Don\'t you think we need more time?'],
+    ],
+    sentences:[
+      {jp:'このプロジェクトはもっと時間が必要だと思います。',romaji:'Kono purojekuto wa motto jikan ga hitsuyou da to omoimasu.',en:'I think this project needs more time.'},
+      {jp:'田中さんはもう知っているはずです。',romaji:'Tanaka-san wa mou shitte iru hazu desu.',en:'Mr. Tanaka should already know.'},
+      {jp:'少し困っています。',romaji:'Sukoshi komatte imasu.',en:'I am a bit troubled / in a bit of difficulty.'},
+    ],
+    quiz:[
+      {display:'〜と思います',q:'〜と思います is used to:',opts:['Give commands','Express hopes','Express personal opinion','Ask questions'],ans:2},
+      {display:'嬉しい',q:'嬉しい (ureshii) means:',opts:['Sad','Scared','Surprised','Happy/Glad'],ans:3},
+      {display:'〜かもしれません',q:'〜かもしれません expresses:',opts:['Certainty','Obligation','Possibility/uncertainty','Prohibition'],ans:2},
+      {display:'困る',q:'困る (komaru) means:',opts:['To be happy','To be surprised','To be in trouble','To be bored'],ans:2},
+    ],
+    typing:[
+      {prompt:'Write "I think that 〜" ending',answer:'と思います',hint:'to omoimasu → と思います'},
+      {prompt:'Write "happy/glad"',answer:'嬉しい',hint:'ureshii → 嬉しい'},
+    ]
+  },
+
+  reading:{
+    explain:`Japanese reading (読解 — dokkai) combines all three scripts — hiragana, katakana, and kanji — simultaneously in a single text. The key reading strategies are: (1) identify kanji compounds for core meaning, (2) use hiragana grammar markers to understand structure, (3) use context to infer unknown words, (4) read aloud (音読 — ondoku) to build rhythm. Short texts called 短文 (tanbun) are your training ground before moving to newspaper articles and corporate reports.`,
+    keyPoints:['Three scripts appear together in real text','Kanji compounds carry core meaning','Hiragana shows grammar structure','Context inference is a key reading skill'],
+    vocab:[
+      {jp:'読解（どっかい）',romaji:'dokkai',en:'Reading comprehension'},
+      {jp:'文章（ぶんしょう）',romaji:'bunshou',en:'Text / written passage'},
+      {jp:'段落（だんらく）',romaji:'danraku',en:'Paragraph'},
+      {jp:'要約（ようやく）',romaji:'youyaku',en:'Summary'},
+      {jp:'意味（いみ）',romaji:'imi',en:'Meaning'},
+      {jp:'主語（しゅご）',romaji:'shugo',en:'Subject (grammar term)'},
+      {jp:'述語（じゅつご）',romaji:'jutsugo',en:'Predicate (grammar term)'},
+      {jp:'推測（すいそく）',romaji:'suisoku',en:'Inference / guess'},
+    ],
+    grammarHeaders:['Strategy','Japanese','How to apply'],
+    grammarRows:[
+      ['Kanji scanning','漢字スキャン','Look at kanji compounds first to grasp topic'],
+      ['Context inference','文脈推測','Use surrounding sentences to guess unknown words'],
+      ['Read aloud','音読（おんどく）','Reading aloud trains rhythm and natural parsing'],
+      ['Chunking','チャンキング','Break long sentences at は/が/を/に to find structure'],
+      ['Shadowing','シャドーイング','Repeat audio of native speakers — builds fluency rapidly'],
+    ],
+    sentences:[
+      {jp:'日本語の文章を毎日読むことが大切です。',romaji:'Nihongo no bunshou o mainichi yomu koto ga taisetsu desu.',en:'It is important to read Japanese texts every day.'},
+      {jp:'分からない言葉は文脈から推測しましょう。',romaji:'Wakaranai kotoba wa bunmyaku kara suisoku shimashou.',en:'Let\'s infer the meaning of unknown words from context.'},
+      {jp:'段落ごとに要約すると理解が深まります。',romaji:'Danraku goto ni youyaku suru to rikai ga fukamari masu.',en:'Summarising paragraph by paragraph deepens comprehension.'},
+    ],
+    quiz:[
+      {display:'読解',q:'読解 (dokkai) means:',opts:['Listening practice','Reading comprehension','Writing practice','Speaking practice'],ans:1},
+      {display:'文章',q:'文章 (bunshou) means:',opts:['Word','Paragraph','Written text/passage','Sentence fragment'],ans:2},
+      {display:'要約',q:'要約 (youyaku) means:',opts:['Translation','Dictionary','Summary','Example'],ans:2},
+      {display:'意味',q:'意味 (imi) means:',opts:['Grammar','Meaning','Context','Structure'],ans:1},
+    ],
+    typing:[
+      {prompt:'Write "reading comprehension"',answer:'読解',hint:'dok-kai → 読解'},
+      {prompt:'Write "summary"',answer:'要約',hint:'you-yaku → 要約'},
+    ]
+  },
+
+  keigo:{
+    explain:`敬語 (keigo — respectful/honorific language) is the formal register of Japanese used with superiors, clients, customers, and people you have just met. It has three components: 尊敬語 (sonkeigo — elevates the listener's actions), 謙譲語 (kenjougo — humbles your own actions), and 丁寧語 (teineigo — the basic polite です・ます form). Keigo is not optional in Japanese business — it is the baseline expectation. Non-native speakers who attempt keigo are viewed very positively, even if imperfect.`,
+    keyPoints:['Sonkeigo elevates others\' actions','Kenjougo humbles your own actions','Teineigo is the minimum polite level','Using keigo shows cultural competence'],
+    vocab:[
+      {jp:'いらっしゃいます',romaji:'irasshaimasu',en:'Respectful: is/are/go/come (for others)'},
+      {jp:'おっしゃいます',romaji:'osshaimasu',en:'Respectful: say (for others)'},
+      {jp:'召し上がります',romaji:'meshiagarimasu',en:'Respectful: eat/drink (for others)'},
+      {jp:'ご覧になります',romaji:'goran ni narimasu',en:'Respectful: see/look (for others)'},
+      {jp:'参ります（まいります）',romaji:'mairimasu',en:'Humble: go/come (for yourself)'},
+      {jp:'申します（もうします）',romaji:'moushimasu',en:'Humble: say (for yourself)'},
+      {jp:'いただきます',romaji:'itadakimasu',en:'Humble: receive/eat (for yourself)'},
+      {jp:'ご存知ですか',romaji:'go-zonji desu ka',en:'Do you know? (respectful)'},
+    ],
+    grammarHeaders:['Action','Plain','Polite (teineigo)','Respectful (sonkeigo)','Humble (kenjougo)'],
+    grammarRows:[
+      ['be / go / come','いる/行く/来る','います/行きます/来ます','いらっしゃいます','おります/参ります'],
+      ['say','言う','言います','おっしゃいます','申します'],
+      ['eat/drink','食べる/飲む','食べます/飲みます','召し上がります','いただきます'],
+      ['receive','もらう','もらいます','—','いただきます'],
+      ['give (to superior)','あげる','あげます','—','差し上げます'],
+    ],
+    sentences:[
+      {jp:'部長はもうお帰りになりました。',romaji:'Buchou wa mou okaeri ni narimashita.',en:'The department head has already gone home. (respectful)'},
+      {jp:'私が会場までご案内いたします。',romaji:'Watashi ga kaijou made go-annai itashimasu.',en:'I will guide you to the venue. (humble)'},
+      {jp:'社長はご存知でいらっしゃいますか？',romaji:'Shachou wa go-zonji de irasshaimasu ka?',en:'Does the president know? (full keigo)'},
+    ],
+    quiz:[
+      {display:'いらっしゃいます',q:'いらっしゃいます is used for:',opts:['Your own actions','Others\' being/going/coming','Inanimate objects','Questions only'],ans:1},
+      {display:'申します',q:'申します (moushimasu) is the humble form of:',opts:['食べる (eat)','見る (see)','言う (say)','行く (go)'],ans:2},
+      {display:'召し上がります',q:'召し上がります means (respectfully):',opts:['See','Eat/drink','Go','Write'],ans:1},
+      {display:'謙譲語',q:'謙譲語 (kenjougo) humbles:',opts:['The listener\'s actions','Your own actions','A third party\'s actions','Everyone\'s actions'],ans:1},
+    ],
+    typing:[
+      {prompt:'Write "honorific/respectful language"',answer:'敬語',hint:'kei-go → 敬語'},
+      {prompt:'Write "humble language"',answer:'謙譲語',hint:'ken-jou-go → 謙譲語'},
+    ]
+  },
+
+  n2grammar:{
+    explain:`N2-level grammar patterns are complex multi-element expressions that convey nuanced meaning. They appear frequently in newspapers, formal writing, business documents, and native speech. Mastering these patterns moves you from "textbook Japanese" to natural, sophisticated communication. Key N2 patterns include expressions of reason, contrast, condition, and evaluation.`,
+    keyPoints:['N2 has ~170 key grammar points','Many involve compound particles','Used in newspapers and business writing','Show contrast, reason, condition, evaluation'],
+    vocab:[
+      {jp:'〜にもかかわらず',romaji:'〜ni mo kakawarazu',en:'Despite / in spite of 〜'},
+      {jp:'〜をはじめ',romaji:'〜o hajime',en:'Starting with 〜 / 〜 and others'},
+      {jp:'〜にしたがって',romaji:'〜ni shitagatte',en:'As 〜 / in accordance with 〜'},
+      {jp:'〜に対して',romaji:'〜ni taishite',en:'Towards / in contrast to 〜'},
+      {jp:'〜として',romaji:'〜to shite',en:'As 〜 / in the capacity of 〜'},
+      {jp:'〜に加えて',romaji:'〜ni kuwaete',en:'In addition to 〜'},
+      {jp:'〜によって',romaji:'〜ni yotte',en:'By / depending on / due to 〜'},
+    ],
+    grammarHeaders:['Pattern','Meaning','Business example'],
+    grammarRows:[
+      ['〜にもかかわらず','Despite / in spite of','困難にもかかわらず、プロジェクトは成功した (Despite difficulties, the project succeeded)'],
+      ['〜によって','By / due to / depending on','地域によって、習慣が違います (Customs differ depending on the region)'],
+      ['〜として','As / in the capacity of','代表として、会議に出席します (I attend the meeting as a representative)'],
+      ['〜に対して','Towards / in contrast to','顧客に対して、丁寧に対応します (We respond politely to customers)'],
+      ['〜をはじめ','Starting with / and others','東京をはじめ、大阪や名古屋でも開催 (Held in Tokyo, Osaka, Nagoya, and others)'],
+    ],
+    sentences:[
+      {jp:'予算の削減にもかかわらず、品質を維持しました。',romaji:'Yosan no sakugen ni mo kakawarazu, hinshitsu o iji shimashita.',en:'Despite budget cuts, we maintained quality.'},
+      {jp:'部長として、チームをリードします。',romaji:'Buchou to shite, chiimu o riido shimasu.',en:'As department head, I lead the team.'},
+      {jp:'状況によって、対応が変わります。',romaji:'Joukyou ni yotte, taiou ga kawarimasu.',en:'The response changes depending on the situation.'},
+    ],
+    quiz:[
+      {display:'〜にもかかわらず',q:'〜にもかかわらず means:',opts:['Because of','Despite/in spite of','In addition to','As a result of'],ans:1},
+      {display:'〜として',q:'〜として means:',opts:['Together with','Despite','As / in the capacity of','Due to'],ans:2},
+      {display:'〜によって',q:'〜によって can express:',opts:['Contrast only','Only results','By/due to/depending on','Only people'],ans:2},
+      {display:'〜をはじめ',q:'〜をはじめ means:',opts:['Only 〜','Starting with 〜 and others','Ending with 〜','Instead of 〜'],ans:1},
+    ],
+    typing:[
+      {prompt:'Write "despite / in spite of"',answer:'にもかかわらず',hint:'ni mo kakawarazu'},
+      {prompt:'Write "as / in the capacity of"',answer:'として',hint:'to shite → として'},
+    ]
+  },
+
+  news:{
+    explain:`Reading Japanese news (ニュース — nyuusu) requires a specialized vocabulary set. News Japanese uses formal written style (書き言葉 — kakikotoba), which differs significantly from spoken Japanese. Sentences tend to be longer, with more formal particle use and frequent use of 〜によると ("according to 〜") and passive constructions (〜された — was done). Regularly reading NHK Web Easy (NHKウェブイージー) is the best way to build this vocabulary at N3-N2 level.`,
+    keyPoints:['News uses formal written style (書き言葉)','〜によると = "according to 〜"','Passive voice very common in news','Numbers and dates appear frequently'],
+    vocab:[
+      {jp:'報告（ほうこく）',romaji:'houkoku',en:'Report'},
+      {jp:'発表（はっぴょう）',romaji:'happyou',en:'Announcement / presentation'},
+      {jp:'調査（ちょうさ）',romaji:'chousa',en:'Survey / investigation'},
+      {jp:'影響（えいきょう）',romaji:'eikyou',en:'Influence / impact'},
+      {jp:'問題（もんだい）',romaji:'mondai',en:'Problem / issue'},
+      {jp:'解決（かいけつ）',romaji:'kaiketsu',en:'Resolution / solution'},
+      {jp:'政府（せいふ）',romaji:'seifu',en:'Government'},
+      {jp:'経済（けいざい）',romaji:'keizai',en:'Economy'},
+      {jp:'〜によると',romaji:'〜ni yoru to',en:'According to 〜'},
+      {jp:'〜された',romaji:'〜sareta',en:'Was done 〜 (passive past)'},
+    ],
+    grammarHeaders:['News expression','Reading','Meaning in context'],
+    grammarRows:[
+      ['〜によると','〜ni yoru to','According to 〜 (quoting source)'],
+      ['〜が明らかになった','〜ga akiraka ni natta','It became clear that 〜 / revealed that'],
+      ['〜を受けて','〜o ukete','Following / in response to 〜'],
+      ['〜に伴い','〜ni tomonai','Along with / as a result of 〜'],
+      ['〜に向けて','〜ni mukete','Towards / aimed at 〜'],
+    ],
+    sentences:[
+      {jp:'政府の発表によると、来年から新しい政策が始まる予定です。',romaji:'Seifu no happyou ni yoru to, rainen kara atarashii seisaku ga hajimaru yotei desu.',en:'According to the government announcement, a new policy is scheduled to start next year.'},
+      {jp:'調査の結果、問題の影響が明らかになりました。',romaji:'Chousa no kekka, mondai no eikyou ga akiraka ni narimashita.',en:'As a result of the investigation, the impact of the problem became clear.'},
+    ],
+    quiz:[
+      {display:'経済',q:'経済 (keizai) means:',opts:['Politics','Society','Economy','Culture'],ans:2},
+      {display:'〜によると',q:'〜によると means:',opts:['Regardless of','Due to','According to','Despite'],ans:2},
+      {display:'発表',q:'発表 (happyou) means:',opts:['Investigation','Problem','Announcement/presentation','Influence'],ans:2},
+      {display:'解決',q:'解決 (kaiketsu) means:',opts:['Problem','Impact','Survey','Solution/resolution'],ans:3},
+    ],
+    typing:[
+      {prompt:'Write "economy"',answer:'経済',hint:'kei-zai → 経済'},
+      {prompt:'Write "announcement"',answer:'発表',hint:'hap-pyou → 発表'},
+    ]
+  },
+
+  kanji:{
+    explain:`Kanji (漢字) are Chinese-derived characters that carry meaning. There are 2,136 Jōyō Kanji (常用漢字 — characters for daily use) recognised by the Japanese government. Each kanji has at least one On-reading (音読み — Chinese-derived pronunciation) and one Kun-reading (訓読み — native Japanese pronunciation). Compound kanji (two or more characters combined) form the majority of vocabulary in newspapers and business documents. Recognising the radical (部首 — bushu) of a kanji helps you guess its meaning and find it in dictionaries.`,
+    keyPoints:['2,136 Jōyō Kanji for daily use','On-yomi (Chinese) and Kun-yomi (Japanese)','Compound kanji = most business vocabulary','Radicals (bushu) are meaning clues'],
+    vocab:[
+      {jp:'電話（でんわ）',romaji:'denwa',en:'Telephone (electric + talk)'},
+      {jp:'会議（かいぎ）',romaji:'kaigi',en:'Meeting (meet + discuss)'},
+      {jp:'会社（かいしゃ）',romaji:'kaisha',en:'Company (meet + place)'},
+      {jp:'社員（しゃいん）',romaji:'shain',en:'Company employee (company + member)'},
+      {jp:'部長（ぶちょう）',romaji:'buchou',en:'Department head (section + chief)'},
+      {jp:'資料（しりょう）',romaji:'shiryou',en:'Materials / documents (resource + material)'},
+      {jp:'契約（けいやく）',romaji:'keiyaku',en:'Contract (bond + promise)'},
+      {jp:'交渉（こうしょう）',romaji:'koushou',en:'Negotiation (exchange + consult)'},
+      {jp:'締め切り（しめきり）',romaji:'shimekiri',en:'Deadline (close + cut)'},
+      {jp:'予算（よさん）',romaji:'yosan',en:'Budget (beforehand + calculate)'},
+    ],
+    grammarHeaders:['Radical (部首)','Meaning','Found in these kanji'],
+    grammarRows:[
+      ['人 / 亻','Person','休 (rest), 仕 (serve), 何 (what), 使 (use)'],
+      ['言 / 訁','Speech / word','話 (talk), 語 (language), 読 (read), 説 (explain)'],
+      ['金 / 钅','Metal / money','銀 (silver), 鉄 (iron), 銭 (coin), 銀行 (bank)'],
+      ['木','Tree / wood','林 (grove), 森 (forest), 机 (desk), 椅子 (chair)'],
+      ['日','Sun / day','明 (bright), 時 (time), 映 (reflect), 晴 (clear sky)'],
+    ],
+    sentences:[
+      {jp:'明日の会議の資料を準備しています。',romaji:'Ashita no kaigi no shiryou o junbi shite imasu.',en:'I am preparing the materials for tomorrow\'s meeting.'},
+      {jp:'この契約の締め切りはいつですか？',romaji:'Kono keiyaku no shimekiri wa itsu desu ka?',en:'What is the deadline for this contract?'},
+      {jp:'予算の交渉が難しいです。',romaji:'Yosan no koushou ga muzukashii desu.',en:'Negotiating the budget is difficult.'},
+    ],
+    quiz:[
+      {display:'会社',q:'会社 (kaisha) means:',opts:['School','Hospital','Company','Station'],ans:2},
+      {display:'契約',q:'契約 (keiyaku) means:',opts:['Report','Budget','Negotiation','Contract'],ans:3},
+      {display:'締め切り',q:'締め切り (shimekiri) means:',opts:['Summary','Opening','Deadline','Approval'],ans:2},
+      {display:'部長',q:'部長 (buchou) means:',opts:['Employee','President','Department head','Secretary'],ans:2},
+    ],
+    typing:[
+      {prompt:'Write "company"',answer:'会社',hint:'kai-sha → 会社'},
+      {prompt:'Write "contract"',answer:'契約',hint:'kei-yaku → 契約'},
+    ]
+  },
+
+  written:{
+    explain:`書き言葉 (kakikotoba — written language) differs significantly from spoken Japanese. Formal written Japanese uses different verb endings, more Chinese-derived vocabulary (漢語 — kango), fewer contractions, and a more structured sentence order. Business documents, official letters, and academic writing all use this formal written style. You must be able to both read and produce kakikotoba to function in a Japanese corporate environment.`,
+    keyPoints:['Written style uses だ・である instead of です','Formal vocabulary prefers kango (Chinese-origin)','Sentences are longer with more subordinate clauses','Conjunctions like しかし, したがって, なお are key'],
+    vocab:[
+      {jp:'しかし',romaji:'shikashi',en:'However (formal written)'},
+      {jp:'したがって',romaji:'shitagatte',en:'Therefore / consequently'},
+      {jp:'また',romaji:'mata',en:'Also / in addition'},
+      {jp:'なお',romaji:'nao',en:'Additionally / please note (formal)'},
+      {jp:'以上（いじょう）',romaji:'ijou',en:'The above / that is all'},
+      {jp:'以下（いか）',romaji:'ika',en:'The following / below'},
+      {jp:'なお書き（なおがき）',romaji:'naogaki',en:'Postscript note (formal)'},
+      {jp:'敬具（けいぐ）',romaji:'keigu',en:'Yours sincerely (letter closing)'},
+      {jp:'拝啓（はいけい）',romaji:'haikei',en:'Dear Sir/Madam (letter opening)'},
+    ],
+    grammarHeaders:['Spoken','Written equivalent','Context'],
+    grammarRows:[
+      ['でも','しかし','However (formal contrast)'],
+      ['だから','したがって/ゆえに','Therefore (formal logical conclusion)'],
+      ['それで','そのため','As a result / therefore'],
+      ['あと','また/さらに','Also / in addition / furthermore'],
+      ['〜です','〜である','Formal written copula'],
+    ],
+    sentences:[
+      {jp:'拝啓　時下ますますご清栄のこととお慶び申し上げます。',romaji:'Haikei. Jika masumasu go-seiei no koto to oyorokobi moushiagemasu.',en:'"Dear Sir/Madam, I hope this letter finds you in good health and prosperity." (formal letter opening)'},
+      {jp:'以上の点をご検討いただけますと幸いです。',romaji:'Ijou no ten o go-kentou itadakemasu to saiwai desu.',en:'We would be grateful if you would consider the above points.'},
+    ],
+    quiz:[
+      {display:'しかし',q:'しかし is the formal equivalent of:',opts:['だから (so/therefore)','でも (but/however)','また (also)','まず (first)'],ans:1},
+      {display:'したがって',q:'したがって means:',opts:['However','Also','Therefore/consequently','Additionally'],ans:2},
+      {display:'拝啓',q:'拝啓 (haikei) is used:',opts:['To close an email','At the start of a formal letter','To say thank you','To apologise'],ans:1},
+      {display:'以上',q:'以上 (ijou) at the end of a document means:',opts:['Important note','The above / that is all','Continued below','First of all'],ans:1},
+    ],
+    typing:[
+      {prompt:'Write "however" (formal written)',answer:'しかし',hint:'shikashi → しかし'},
+      {prompt:'Write "therefore" (formal)',answer:'したがって',hint:'shitagatte → したがって'},
+    ]
+  },
+
+  full_keigo:{
+    explain:`Full keigo mastery means being able to fluidly switch between all three registers — 尊敬語, 謙譲語, and 丁寧語 — in real-time conversation. It also includes 美化語 (bikago — beautifying language, e.g. お水, ご飯) and knowing when to use special keigo verb forms. In Japan, this is the standard expected of anyone entering a professional setting. Native Japanese speakers spend years mastering keigo. As a learner, functional keigo that is slightly imperfect but clearly attempting the right level is viewed very positively.`,
+    keyPoints:['美化語 (bikago): adding お/ご to nouns for elegance','Keigo special verbs must be memorised','Mixing levels in one sentence should be avoided','In doubt, use です・ます — never plain form with superiors'],
+    vocab:[
+      {jp:'ご連絡（ごれんらく）',romaji:'go-renraku',en:'Contact / communication (respectful)'},
+      {jp:'ご確認（ごかくにん）',romaji:'go-kakunin',en:'Confirmation (respectful)'},
+      {jp:'お手数（おてすう）',romaji:'o-tesuu',en:'Trouble / inconvenience (set phrase)'},
+      {jp:'お世話になっております',romaji:'osewa ni natte orimasu',en:'Thank you for your continued support (business standard opening)'},
+      {jp:'〜させていただきます',romaji:'〜sasete itadakimasu',en:'I will humbly do 〜 / allow me to do 〜'},
+      {jp:'ご多忙（ごたぼう）',romaji:'go-tabou',en:'Your busy schedule (respectful)'},
+      {jp:'ご検討（ごけんとう）',romaji:'go-kentou',en:'Your consideration (respectful)'},
+    ],
+    grammarHeaders:['Action','Humble (you do it)','Respectful (they do it)'],
+    grammarRows:[
+      ['visit','伺います (ukagaimasu)','いらっしゃいます (irasshaimasu)'],
+      ['receive','いただきます','—'],
+      ['do/make','いたします','なさいます (nasaimasu)'],
+      ['see/look at','拝見します (haiken shimasu)','ご覧になります (goran ni narimasu)'],
+      ['know','存じます (zonjimasu)','ご存知です (gozonji desu)'],
+      ['say','申します (moushimasu)','おっしゃいます (osshaimasu)'],
+    ],
+    sentences:[
+      {jp:'お世話になっております。山田でございます。',romaji:'Osewa ni natte orimasu. Yamada de gozaimasu.',en:'"Thank you for your continued support. This is Yamada." (standard business call opening)'},
+      {jp:'お手数ですが、ご確認いただけますでしょうか。',romaji:'O-tesuu desu ga, go-kakunin itadakemasu deshou ka.',en:'"I apologise for the trouble, but could I ask you to confirm this?" (very polite business request)'},
+      {jp:'資料を拝見いたしました。',romaji:'Shiryou o haiken itashimashita.',en:'I have humbly reviewed the materials. (formal, humble)'},
+    ],
+    quiz:[
+      {display:'伺います',q:'伺います (ukagaimasu) is the humble form of:',opts:['say','see','visit/ask','receive'],ans:2},
+      {display:'拝見します',q:'拝見します (haiken shimasu) humbly means:',opts:['to receive','to see/look at','to write','to explain'],ans:1},
+      {display:'お世話になっております',q:'お世話になっております is used:',opts:['When apologising','As standard business greeting','When ordering food','When saying goodbye'],ans:1},
+      {display:'〜させていただきます',q:'〜させていただきます expresses:',opts:['Prohibition','Humble permission to do something','Command to another','Casual intention'],ans:1},
+    ],
+    typing:[
+      {prompt:'Write "I will humbly visit/ask"',answer:'伺います',hint:'u-ka-ga-i-ma-su → 伺います'},
+      {prompt:'Write standard business greeting',answer:'お世話になっております',hint:'osewa ni natte orimasu'},
+    ]
+  },
+
+  adv_particles:{
+    explain:`Advanced particle usage in N1-level Japanese goes far beyond the basic は、が、を. Compound particles like 〜にとって (for / from the perspective of), 〜に関して (regarding 〜), 〜に基づいて (based on 〜), and sentence-final particles that express speaker nuance are essential for sophisticated communication. Understanding when は and が create DIFFERENT implications in the same sentence is a hallmark of advanced Japanese ability.`,
+    keyPoints:['は vs が changes emphasis and implication','Compound particles appear in formal writing','N1 tests nuanced particle use','Sentence-final particles (ね, よ, な) add nuance'],
+    vocab:[
+      {jp:'〜にとって',romaji:'〜ni totte',en:'For 〜 / from the perspective of 〜'},
+      {jp:'〜に関して',romaji:'〜ni kanshite',en:'Regarding 〜 / concerning 〜'},
+      {jp:'〜に基づいて',romaji:'〜ni motozuite',en:'Based on 〜 / in accordance with 〜'},
+      {jp:'〜を通じて',romaji:'〜o tsuujite',en:'Through 〜 / via 〜 / throughout 〜'},
+      {jp:'〜に反して',romaji:'〜ni hanshite',en:'Contrary to 〜 / against 〜'},
+      {jp:'〜に際して',romaji:'〜ni saishite',en:'On the occasion of 〜 / when 〜'},
+    ],
+    grammarHeaders:['Particle','Core meaning','Example','Translation'],
+    grammarRows:[
+      ['〜にとって','For / from the perspective of','学生にとって、この問題は難しい','This problem is difficult for students'],
+      ['〜に関して','Regarding / concerning','予算に関して、ご説明します','I will explain regarding the budget'],
+      ['〜に基づいて','Based on','データに基づいて、判断します','We judge based on data'],
+      ['〜を通じて','Through / via','SNSを通じて、情報を得た','Obtained information via SNS'],
+      ['〜に反して','Contrary to / against','予想に反して、成功した','Contrary to expectations, it succeeded'],
+    ],
+    sentences:[
+      {jp:'今回のプロジェクトに関して、ご報告申し上げます。',romaji:'Konkai no purojekuto ni kanshite, go-houkoku moushiagemasu.',en:'I would like to report regarding this project.'},
+      {jp:'データに基づいて戦略を立てました。',romaji:'Deeta ni motozuite senryaku o tatemashita.',en:'We formulated our strategy based on data.'},
+    ],
+    quiz:[
+      {display:'〜にとって',q:'〜にとって means:',opts:['Based on','Regarding','From the perspective of / for','Through'],ans:2},
+      {display:'〜に基づいて',q:'〜に基づいて means:',opts:['Contrary to','Based on','Regarding','Through'],ans:1},
+      {display:'〜に反して',q:'〜に反して means:',opts:['In addition to','Based on','Contrary to','Regarding'],ans:2},
+      {display:'〜を通じて',q:'〜を通じて means:',opts:['For / about','Through / via','Despite','Against'],ans:1},
+    ],
+    typing:[
+      {prompt:'Write "regarding 〜"',answer:'に関して',hint:'ni kanshite → に関して'},
+      {prompt:'Write "based on 〜"',answer:'に基づいて',hint:'ni motozuite → に基づいて'},
+    ]
+  },
+
+  abstract:{
+    explain:`Abstract and academic vocabulary (抽象語彙 — chuushou goi) is the vocabulary of ideas, arguments, analysis, and formal discourse. These words appear in academic papers, business strategy documents, government reports, and intellectual conversation. They are largely Sino-Japanese (漢語 — kango) words with On-readings. Mastering these words dramatically improves your ability to participate in higher-level business and academic discussions.`,
+    keyPoints:['Abstract vocab is mostly kango (Sino-Japanese)','Used in academia, business strategy, journalism','These words rarely appear in simple conversation','Learning kanji compounds accelerates acquisition'],
+    vocab:[
+      {jp:'概念（がいねん）',romaji:'gainen',en:'Concept / notion'},
+      {jp:'仮説（かせつ）',romaji:'kasetsu',en:'Hypothesis'},
+      {jp:'論理（ろんり）',romaji:'ronri',en:'Logic / reasoning'},
+      {jp:'矛盾（むじゅん）',romaji:'mujun',en:'Contradiction'},
+      {jp:'抽象（ちゅうしょう）',romaji:'chuushou',en:'Abstract'},
+      {jp:'具体的（ぐたいてき）',romaji:'gutaiteki',en:'Concrete / specific'},
+      {jp:'客観的（きゃっかんてき）',romaji:'kyakkanteki',en:'Objective'},
+      {jp:'主観的（しゅかんてき）',romaji:'shukanteki',en:'Subjective'},
+      {jp:'結論（けつろん）',romaji:'ketsuron',en:'Conclusion'},
+      {jp:'前提（ぜんてい）',romaji:'zentei',en:'Premise / prerequisite'},
+    ],
+    grammarHeaders:['Word','Reading','Meaning','Example use'],
+    grammarRows:[
+      ['概念','gainen','Concept','この概念を理解する (understand this concept)'],
+      ['矛盾','mujun','Contradiction','論理に矛盾がある (there is a contradiction in the logic)'],
+      ['前提','zentei','Premise','この前提が間違っている (this premise is wrong)'],
+      ['客観的','kyakkanteki','Objective','客観的に分析する (analyse objectively)'],
+      ['結論','ketsuron','Conclusion','結論として (in conclusion / as a conclusion)'],
+    ],
+    sentences:[
+      {jp:'この仮説には論理的な矛盾があります。',romaji:'Kono kasetsu ni wa ronriteki na mujun ga arimasu.',en:'There is a logical contradiction in this hypothesis.'},
+      {jp:'客観的なデータに基づいて結論を出すべきです。',romaji:'Kyakkanteki na deeta ni motozuite ketsuron o dasu beki desu.',en:'We should draw conclusions based on objective data.'},
+    ],
+    quiz:[
+      {display:'矛盾',q:'矛盾 (mujun) means:',opts:['Concept','Contradiction','Conclusion','Premise'],ans:1},
+      {display:'客観的',q:'客観的 (kyakkanteki) means:',opts:['Subjective','Abstract','Objective','Specific'],ans:2},
+      {display:'前提',q:'前提 (zentei) means:',opts:['Conclusion','Hypothesis','Logic','Premise/prerequisite'],ans:3},
+      {display:'結論',q:'結論 (ketsuron) means:',opts:['Introduction','Process','Conclusion','Question'],ans:2},
+    ],
+    typing:[
+      {prompt:'Write "contradiction"',answer:'矛盾',hint:'mu-jun → 矛盾'},
+      {prompt:'Write "conclusion"',answer:'結論',hint:'ke-tsu-ron → 結論'},
+    ]
+  },
+
+  classical:{
+    explain:`文語 (bungo — classical/literary Japanese) expressions survive in modern Japanese in set phrases, formal writing, and traditional contexts. While you need not master classical Japanese, recognising common literary expressions makes you a more complete reader. Many proverbs (ことわざ — kotowaza) and four-character idioms (四字熟語 — yojijukugo) derive from classical Chinese and classical Japanese, and they appear in business, news, and everyday culture.`,
+    keyPoints:['Classical expressions appear in set phrases','四字熟語 (yojijukugo) = 4-character idioms','ことわざ (kotowaza) = Japanese proverbs','These appear in business writing and speeches'],
+    vocab:[
+      {jp:'一石二鳥（いっせきにちょう）',romaji:'isseki nichou',en:'Kill two birds with one stone'},
+      {jp:'七転び八起き（ななころびやおき）',romaji:'nana korobiYa oki',en:'Fall seven times, rise eight (perseverance)'},
+      {jp:'以心伝心（いしんでんしん）',romaji:'ishin denshin',en:'Telepathy / heart-to-heart understanding'},
+      {jp:'臨機応変（りんきおうへん）',romaji:'rinki ouhen',en:'Flexible response to circumstances'},
+      {jp:'試行錯誤（しこうさくご）',romaji:'shikou sakugo',en:'Trial and error'},
+      {jp:'継続は力なり',romaji:'keizoku wa chikara nari',en:'Persistence is power (proverb)'},
+      {jp:'案ずるより産むが易し',romaji:'anzuru yori umu ga yasushi',en:'Easier done than feared (proverb)'},
+    ],
+    grammarHeaders:['Expression','Reading','Meaning & usage'],
+    grammarRows:[
+      ['一石二鳥','isseki nichou','Two benefits from one action — used in business strategy'],
+      ['臨機応変','rinki ouhen','Adapt flexibly to situations — a valued business quality'],
+      ['試行錯誤','shikou sakugo','Trial and error — used when describing development process'],
+      ['以心伝心','ishin denshin','Unspoken understanding — cultural concept, important in teams'],
+      ['七転び八起き','nana korobi ya oki','Resilience — often used in speeches or motivational contexts'],
+    ],
+    sentences:[
+      {jp:'今回の改革は一石二鳥の効果がありました。',romaji:'Konkai no kaikaku wa isseki nichou no kouka ga arimashita.',en:'This reform had a two-birds-one-stone effect.'},
+      {jp:'試行錯誤を繰り返し、ついに成功しました。',romaji:'Shikou sakugo o kurikaeshi, tsui ni seikou shimashita.',en:'Through repeated trial and error, we finally succeeded.'},
+    ],
+    quiz:[
+      {display:'一石二鳥',q:'一石二鳥 (isseki nichou) means:',opts:['All or nothing','Two birds with one stone','Work alone','Start fresh'],ans:1},
+      {display:'試行錯誤',q:'試行錯誤 (shikou sakugo) means:',opts:['Success story','Trial and error','Heart-to-heart','Giving up'],ans:1},
+      {display:'臨機応変',q:'臨機応変 means:',opts:['Strict rules','Flexible response to circumstances','Formal procedure','One-time opportunity'],ans:1},
+      {display:'継続は力なり',q:'継続は力なり means:',opts:['Knowledge is power','Silence is golden','Persistence is power','Actions speak louder'],ans:2},
+    ],
+    typing:[
+      {prompt:'Write "trial and error" (4-char idiom)',answer:'試行錯誤',hint:'shi-kou-sa-ku-go → 試行錯誤'},
+      {prompt:'Write "flexible / adaptable" (4-char)',answer:'臨機応変',hint:'rin-ki-ou-hen → 臨機応変'},
+    ]
+  },
+
+  adv_reading:{
+    explain:`N1-level reading comprehension involves long, complex passages on abstract topics — philosophy, economics, science, social commentary. The key challenges are: (1) complex sentence structure with multiple embedded clauses, (2) implied logical relationships, (3) high-density kanji compounds, and (4) the author's intent vs literal content. Practice with NHK Web, newspaper editorials (社説 — shasetsu), and academic magazines builds this skill.`,
+    keyPoints:['Long sentences with embedded clauses','Identify topic sentence of each paragraph','Distinguish literal meaning vs implied meaning','社説 (shasetsu) = editorials — excellent N1 practice'],
+    vocab:[
+      {jp:'社説（しゃせつ）',romaji:'shasetsu',en:'Editorial (newspaper opinion piece)'},
+      {jp:'論説（ろんせつ）',romaji:'ronsetsu',en:'Argumentative / opinion article'},
+      {jp:'主張（しゅちょう）',romaji:'shuchou',en:'Assertion / claim / argument'},
+      {jp:'根拠（こんきょ）',romaji:'konkyo',en:'Basis / grounds / evidence'},
+      {jp:'反論（はんろん）',romaji:'hanron',en:'Counter-argument / rebuttal'},
+      {jp:'比喩（ひゆ）',romaji:'hiyu',en:'Metaphor / analogy'},
+      {jp:'暗示（あんじ）',romaji:'anji',en:'Implication / hint'},
+      {jp:'文脈（ぶんみゃく）',romaji:'bunmyaku',en:'Context'},
+    ],
+    grammarHeaders:['Strategy','Description','When to use'],
+    grammarRows:[
+      ['Topic sentence first','First sentence of each paragraph states main idea','Always read first + last sentence of each paragraph'],
+      ['Find the logic markers','しかし、したがって、そのため etc. show argument flow','These words tell you what the author is doing'],
+      ['Distinguish fact vs opinion','〜だろう, 〜と思われる = opinion signals','Look for these hedges around opinion statements'],
+      ['Identify the main claim','What is the author ultimately arguing?','Usually stated in intro and conclusion'],
+    ],
+    sentences:[
+      {jp:'筆者の主張は、経済成長のみを追求することへの批判である。',romaji:'Hissha no shuchou wa, keizai seichou nomi o tsuikyuu suru koto e no hihan de aru.',en:'The author\'s argument is a critique of pursuing economic growth alone.'},
+      {jp:'この比喩は、複雑な概念をわかりやすく伝えている。',romaji:'Kono hiyu wa, fukuzatsu na gainen o wakariyasuku tsutaete iru.',en:'This metaphor communicates a complex concept in an easy-to-understand way.'},
+    ],
+    quiz:[
+      {display:'主張',q:'主張 (shuchou) means:',opts:['Context','Evidence','Claim/argument','Implication'],ans:2},
+      {display:'根拠',q:'根拠 (konkyo) means:',opts:['Metaphor','Counterargument','Conclusion','Basis/evidence/grounds'],ans:3},
+      {display:'社説',q:'社説 (shasetsu) means:',opts:['News article','Editorial','Advertisement','Interview'],ans:1},
+      {display:'文脈',q:'文脈 (bunmyaku) means:',opts:['Paragraph','Summary','Context','Structure'],ans:2},
+    ],
+    typing:[
+      {prompt:'Write "claim / argument"',answer:'主張',hint:'shu-chou → 主張'},
+      {prompt:'Write "evidence / grounds"',answer:'根拠',hint:'kon-kyo → 根拠'},
+    ]
+  },
+
+  office_culture:{
+    explain:`Japanese office culture is built on three pillars: 和 (wa — harmony), 敬意 (keii — respect), and 報連相 (HORENSO — Report, Contact, Consult). Understanding the unwritten rules is just as important as language. The senpai/kōhai system structures all workplace relationships. Business cards (名刺 — meishi) are exchanged with both hands and a bow, and must be treated with great respect. Arriving early (before your boss) and staying late (or leaving after your boss) is the norm, not the exception.`,
+    keyPoints:['HORENSO: Report → Contact → Consult (always)','名刺 exchange is a ritual — treat it with respect','Arrive before your boss, leave after them','uchi/soto (in-group/out-group) applies to companies too'],
+    vocab:[
+      {jp:'名刺（めいし）',romaji:'meishi',en:'Business card'},
+      {jp:'上司（じょうし）',romaji:'joushi',en:'Superior / boss'},
+      {jp:'部下（ぶか）',romaji:'buka',en:'Subordinate'},
+      {jp:'先輩（せんぱい）',romaji:'senpai',en:'Senior colleague (same company)'},
+      {jp:'後輩（こうはい）',romaji:'kouhai',en:'Junior colleague (same company)'},
+      {jp:'報連相（ほうれんそう）',romaji:'horenso',en:'Report → Contact → Consult (HORENSO)'},
+      {jp:'根回し（ねまわし）',romaji:'nemawashi',en:'Laying groundwork / pre-meeting consensus'},
+      {jp:'稟議（りんぎ）',romaji:'ringi',en:'Approval-by-circulation process'},
+      {jp:'お客様（おきゃくさま）',romaji:'okyakusama',en:'Customer / client (honorific)'},
+      {jp:'残業（ざんぎょう）',romaji:'zangyou',en:'Overtime work'},
+    ],
+    grammarHeaders:['Concept','Japanese','Practical meaning'],
+    grammarRows:[
+      ['HORENSO','報連相 (ほうれんそう)','Report progress, contact with updates, consult before big decisions — always proactively'],
+      ['Nemawashi','根回し','Build consensus informally BEFORE the meeting — surprises in meetings are bad'],
+      ['Ringi','稟議 (りんぎ)','Decisions circulate in a document for multiple people to stamp/approve'],
+      ['Kaizen','改善 (かいぜん)','Continuous incremental improvement — a core corporate value'],
+      ['Omotenashi','おもてなし','Wholehearted hospitality — anticipate needs before they are expressed'],
+    ],
+    sentences:[
+      {jp:'何か問題があったら、すぐに上司に報告してください。',romaji:'Nani ka mondai ga attara, sugu ni joushi ni houkoku shite kudasai.',en:'If there is any problem, please immediately report it to your superior.'},
+      {jp:'会議の前に根回しをしておきました。',romaji:'Kaigi no mae ni nemawashi o shite okimashita.',en:'I laid the groundwork (built consensus) before the meeting.'},
+      {jp:'お客様には、常に丁寧な対応をお願いします。',romaji:'Okyakusama ni wa, tsuneni teinei na taiou o onegai shimasu.',en:'Please always respond politely to customers.'},
+    ],
+    quiz:[
+      {display:'報連相',q:'報連相 (HORENSO) stands for:',opts:['Greet, sit, speak','Report, Contact, Consult','Meet, plan, execute','Listen, reply, agree'],ans:1},
+      {display:'名刺',q:'名刺 (meishi) means:',opts:['Meeting agenda','Name tag','Business card','Letterhead'],ans:2},
+      {display:'根回し',q:'根回し (nemawashi) means:',opts:['After-work drinks','Pre-meeting consensus building','Company hierarchy','Overtime approval'],ans:1},
+      {display:'稟議',q:'稟議 (ringi) is a:',opts:['Business meal','Approval circulation document','Morning meeting','Client visit'],ans:1},
+    ],
+    typing:[
+      {prompt:'Write "business card"',answer:'名刺',hint:'mei-shi → 名刺'},
+      {prompt:'Write "senior colleague"',answer:'先輩',hint:'sen-pai → 先輩'},
+    ]
+  },
+
+  biz_email:{
+    explain:`Business email (ビジネスメール — bijinesu meeru) in Japanese follows a very strict structure that differs completely from casual email. Every email begins with お世話になっております (thank you for your continued support) — even the first email to someone you have never met. This is non-negotiable in Japanese business culture. Emails end with よろしくお願いいたします. Subject lines should be clear and specific. The body follows: opener → purpose → details → closing request → sign-off.`,
+    keyPoints:['Always open with お世話になっております','Structure: greeting → purpose → details → closing','Subject lines must be clear and specific','End with よろしくお願いいたします'],
+    vocab:[
+      {jp:'お世話になっております',romaji:'osewa ni natte orimasu',en:'Thank you for your continued support (standard opener)'},
+      {jp:'〜の件について',romaji:'〜no ken ni tsuite',en:'Regarding 〜 (subject matter)'},
+      {jp:'ご確認のほどよろしくお願いいたします',romaji:'go-kakunin no hodo yoroshiku onegai itashimasu',en:'Please kindly confirm / I look forward to your confirmation'},
+      {jp:'ご不明な点がございましたら',romaji:'go-fumei na ten ga gozaimashitara',en:'If there are any unclear points / If you have any questions'},
+      {jp:'お手数をおかけしますが',romaji:'o-tesuu o okake shimasu ga',en:'I apologise for the inconvenience, but 〜'},
+      {jp:'取り急ぎ',romaji:'toriisogi',en:'In haste / for now (used for urgent emails)'},
+      {jp:'添付（てんぷ）',romaji:'tenpu',en:'Attachment'},
+    ],
+    grammarHeaders:['Email section','Japanese phrase','Purpose'],
+    grammarRows:[
+      ['Opening (to known contact)','お世話になっております。〜でございます。','Standard greeting — always use'],
+      ['Opening (first contact)','突然のご連絡失礼いたします。','Excuse the sudden contact — first cold email'],
+      ['Purpose','〜の件についてご連絡差し上げました。','Stating the purpose of your email'],
+      ['Request','〜をご確認のほど、よろしくお願いいたします。','Politely requesting action'],
+      ['Closing','ご不明な点がございましたら、お気軽にお申し付けください。','Offer to answer questions'],
+      ['Sign-off','以上、よろしくお願い申し上げます。','Final closing — always required'],
+    ],
+    sentences:[
+      {jp:'お世話になっております。ABC商事の山田でございます。',romaji:'Osewa ni natte orimasu. ABC Shouji no Yamada de gozaimasu.',en:'"Thank you for your continued support. This is Yamada from ABC Trading." (standard email opening)'},
+      {jp:'添付のご資料をご確認のほど、よろしくお願いいたします。',romaji:'Tenpu no go-shiryou o go-kakunin no hodo, yoroshiku onegai itashimasu.',en:'Please kindly review the attached materials.'},
+      {jp:'お手数をおかけしますが、何卒よろしくお願い申し上げます。',romaji:'O-tesuu o okake shimasu ga, nanitozo yoroshiku onegai moushiagemasu.',en:'I apologise for the inconvenience, but I sincerely look forward to your cooperation.'},
+    ],
+    quiz:[
+      {display:'お世話になっております',q:'This phrase is used:',opts:['Only with very close colleagues','As the standard business email opening','Only in spoken conversations','Only when apologising'],ans:1},
+      {display:'添付',q:'添付 (tenpu) means:',opts:['Signature','Attachment','Reply','Forward'],ans:1},
+      {display:'取り急ぎ',q:'取り急ぎ is used to indicate:',opts:['A formal letter','An urgent/quick message','A complaint','A resignation'],ans:1},
+      {display:'〜の件について',q:'〜の件について means:',opts:['Regarding 〜','Instead of 〜','Because of 〜','In addition to 〜'],ans:0},
+    ],
+    typing:[
+      {prompt:'Write "attachment"',answer:'添付',hint:'ten-pu → 添付'},
+      {prompt:'Write standard business email opener (short)',answer:'お世話になっております',hint:'osewa ni natte orimasu'},
+    ]
+  },
+
+  meetings:{
+    explain:`Japanese business meetings (会議 — kaigi) are highly structured. Thanks to 根回し (nemawashi), most decisions are pre-agreed before the meeting starts — the meeting ratifies rather than creates consensus. Presentations (プレゼンテーション) follow a clear structure: opening → problem/situation → proposal → expected results → closing. Knowing how to signal agreement (なるほど, おっしゃる通りです), ask questions politely, and make proposals using 〜はいかがでしょうか is essential.`,
+    keyPoints:['Most decisions pre-agreed via nemawashi','Meeting ratifies — surprises are unwelcome','Use hedged proposal language: 〜はいかがでしょうか','Signal active listening: なるほど, 承知しました'],
+    vocab:[
+      {jp:'議題（ぎだい）',romaji:'gidai',en:'Agenda item / meeting topic'},
+      {jp:'議事録（ぎじろく）',romaji:'gijiroku',en:'Meeting minutes'},
+      {jp:'承知しました',romaji:'shouchi shimashita',en:'Understood / I\'ll take care of it (formal)'},
+      {jp:'なるほど',romaji:'naruhodo',en:'I see / Indeed (agreement/understanding)'},
+      {jp:'〜はいかがでしょうか',romaji:'〜wa ikaga deshou ka',en:'How about 〜? / What do you think of 〜? (proposal)'},
+      {jp:'おっしゃる通りです',romaji:'ossharu toori desu',en:'You are exactly right (respectful agreement)'},
+      {jp:'ご意見をいただけますか',romaji:'go-iken o itadakemasu ka',en:'Could I have your opinion?'},
+      {jp:'確認させてください',romaji:'kakunin sasete kudasai',en:'Please allow me to confirm'},
+    ],
+    grammarHeaders:['Situation','Japanese phrase','Function'],
+    grammarRows:[
+      ['Opening a meeting','本日はお忙しい中お集まりいただき、ありがとうございます。','Thank participants for attending'],
+      ['Stating agenda','本日の議題は〜についてです。','Introduce the meeting topic'],
+      ['Making a proposal','〜という案はいかがでしょうか？','Propose an idea politely'],
+      ['Seeking input','ご意見をいただけますか？','Ask for opinions'],
+      ['Agreeing (to superior)','おっしゃる通りだと思います。','Agree respectfully'],
+      ['Closing','以上で本日の会議を終わります。ありがとうございました。','Close the meeting formally'],
+    ],
+    sentences:[
+      {jp:'本日の議題は、来期の予算計画についてです。',romaji:'Honjitsu no gidai wa, raiki no yosan keikaku ni tsuite desu.',en:'Today\'s agenda item is the budget plan for next term.'},
+      {jp:'この案はいかがでしょうか。ご意見をいただけますか？',romaji:'Kono an wa ikaga deshou ka. Go-iken o itadakemasu ka?',en:'How about this proposal? Could I have your opinion?'},
+      {jp:'おっしゃる通りです。承知いたしました。',romaji:'Ossharu toori desu. Shouchi itashimashita.',en:'You are exactly right. I understand and will handle it.'},
+    ],
+    quiz:[
+      {display:'承知しました',q:'承知しました means:',opts:['I disagree','Understood / I\'ll handle it','Please wait','Not sure'],ans:1},
+      {display:'議事録',q:'議事録 (gijiroku) means:',opts:['Agenda','Meeting minutes','Proposal document','Attendance sheet'],ans:1},
+      {display:'おっしゃる通りです',q:'おっしゃる通りです expresses:',opts:['Polite disagreement','Request for more time','Respectful agreement','Uncertainty'],ans:2},
+      {display:'〜はいかがでしょうか',q:'〜はいかがでしょうか is used to:',opts:['Give commands','Make a polite proposal','Ask for definitions','Apologise'],ans:1},
+    ],
+    typing:[
+      {prompt:'Write "meeting minutes"',answer:'議事録',hint:'gi-ji-ro-ku → 議事録'},
+      {prompt:'Write "understood" (formal)',answer:'承知しました',hint:'shouchi shimashita → 承知しました'},
+    ]
+  },
+
+  interview:{
+    explain:`就職面接 (shuushoku mensetsu — job interview) in Japan requires specific language, preparation rituals, and cultural awareness. You will be expected to deliver a polished 自己紹介 (self-introduction), answer standard questions about your 志望動機 (motivation for applying), 長所・短所 (strengths and weaknesses), and future 目標 (goals). Formal suit dress code, arriving 10 minutes early, polite entry and exit manners, and deep bowing are all expected. Your Japanese must be at keigo level throughout.`,
+    keyPoints:['Entire interview conducted in keigo','志望動機 (motivation) must be well prepared','STAR method works in Japanese too','Bow when entering and leaving'],
+    vocab:[
+      {jp:'志望動機（しぼうどうき）',romaji:'shibou douki',en:'Motivation for applying'},
+      {jp:'長所（ちょうしょ）',romaji:'chousho',en:'Strength / strong point'},
+      {jp:'短所（たんしょ）',romaji:'tansho',en:'Weakness / shortcoming'},
+      {jp:'目標（もくひょう）',romaji:'mokuhyou',en:'Goal / target'},
+      {jp:'御社（おんしゃ）',romaji:'onsha',en:'Your company (respectful — used in interviews)'},
+      {jp:'弊社（へいしゃ）',romaji:'heisha',en:'Our company (humble — after you join)'},
+      {jp:'入社（にゅうしゃ）',romaji:'nyuusha',en:'Joining a company'},
+      {jp:'貢献（こうけん）',romaji:'kouken',en:'Contribution'},
+      {jp:'活かす（いかす）',romaji:'ikasu',en:'To make use of / to put to use'},
+    ],
+    grammarHeaders:['Interview question','Model answer structure','Key phrases to use'],
+    grammarRows:[
+      ['自己紹介をしてください','Name → background → skills → why this company → close','〜と申します, 〜を専攻しました, 御社に貢献できると考えております'],
+      ['志望動機を教えてください','Why this industry → why this company → your fit','御社の〜に魅力を感じ, 私の〜を活かしたいと思いました'],
+      ['長所はなんですか','State strength → specific example → how it helps company','私の長所は〜です。例えば, 〜というエピソードがあります'],
+      ['短所はなんですか','State weakness → what you are doing to improve','〜という点が課題ですが、〜することで改善に努めています'],
+      ['最後に何か質問はありますか','Always have 1-2 thoughtful questions','入社後の研修についてお聞きしてもよろしいでしょうか'],
+    ],
+    sentences:[
+      {jp:'御社を志望した理由は、グローバルな事業展開と高い技術力に魅力を感じたからでございます。',romaji:'Onsha o shibou shita riyuu wa, gurobaru na jigyou tenkai to takai gijutsuryoku ni miryoku o kanjita kara de gozaimasu.',en:'The reason I am applying to your company is that I was attracted to your global business development and high technical capabilities.'},
+      {jp:'私の強みは、粘り強く課題に取り組む力でございます。',romaji:'Watashi no tsuyomi wa, nebarizuyoku kadai ni torikumu chikara de gozaimasu.',en:'My strength is my ability to tackle challenges with perseverance.'},
+    ],
+    quiz:[
+      {display:'志望動機',q:'志望動機 (shibou douki) means:',opts:['Work history','Motivation for applying','Company name','Career goal'],ans:1},
+      {display:'御社',q:'御社 (onsha) means:',opts:['My company','Our department','Your company (respectful)','Competitor company'],ans:2},
+      {display:'長所',q:'長所 (chousho) means:',opts:['Weakness','Experience','Strength/strong point','Dream'],ans:2},
+      {display:'貢献',q:'貢献 (kouken) means:',opts:['Challenge','Contribution','Motivation','Experience'],ans:1},
+    ],
+    typing:[
+      {prompt:'Write "motivation for applying"',answer:'志望動機',hint:'shi-bou-dou-ki → 志望動機'},
+      {prompt:'Write "your company" (respectful — for interview)',answer:'御社',hint:'on-sha → 御社'},
+    ]
+  },
+
+  omotenashi:{
+    explain:`おもてなし (omotenashi) is often translated as "hospitality" but it means far more — it is the art of anticipating a guest's needs before they are expressed, and fulfilling them without expectation of reward. It is the philosophy behind Japan's world-renowned service culture. In a corporate context, おもてなし shapes how you greet clients, how you set up meeting rooms, how you offer tea (お茶 — ocha), and how you escort guests. It is a competitive advantage that Japanese companies take seriously.`,
+    keyPoints:['Anticipate needs before they are expressed','No expectation of reward — give wholehearted service','物 (mono) + こころ (kokoro) + しつらい (preparation) = omotenashi','客人 (guest) is the highest priority'],
+    vocab:[
+      {jp:'接客（せっきゃく）',romaji:'sekkyaku',en:'Customer service / attending to guests'},
+      {jp:'案内（あんない）',romaji:'annai',en:'Guidance / showing someone around'},
+      {jp:'お迎え（おむかえ）',romaji:'omukaE',en:'Welcoming / going to receive a guest'},
+      {jp:'お見送り（おみおくり）',romaji:'omioukuri',en:'Seeing a guest off / farewell escort'},
+      {jp:'おもてなし',romaji:'omotenashi',en:'Wholehearted hospitality'},
+      {jp:'配慮（はいりょ）',romaji:'hairyo',en:'Consideration / thoughtfulness'},
+      {jp:'気配り（きくばり）',romaji:'kikubari',en:'Attentiveness / looking out for others'},
+      {jp:'心遣い（こころづかい）',romaji:'kokorodzukai',en:'Thoughtfulness / care for others\'feelings'},
+    ],
+    grammarHeaders:['Omotenashi action','Japanese','Practical meaning in workplace'],
+    grammarRows:[
+      ['Tea service for guests','お茶を出す (ocha o dasu)','Bring tea before guest asks — without being asked is the key'],
+      ['Escorting to meeting room','ご案内します (go-annai shimasu)','Walk ahead, hold doors, guide the guest — do not let them find their own way'],
+      ['Seeing guests off','お見送り (omioukuri)','Walk with guests to the elevator, bow until doors close'],
+      ['Anticipating needs','先読み (sakiyomi)','Think ahead — if it\'s cold, offer tea; if documents are dense, prepare a summary'],
+      ['Room preparation','部屋のしつらい (heya no shitsurae)','Set up room before guest arrives — temperature, materials, seating already done'],
+    ],
+    sentences:[
+      {jp:'お客様がいらっしゃいましたので、会議室にご案内いたします。',romaji:'Okyakusama ga irasshaimashita no de, kaigishitsu ni go-annai itashimasu.',en:'As our guest has arrived, I will escort them to the meeting room.'},
+      {jp:'お茶の準備ができております。どうぞお召し上がりください。',romaji:'Ocha no junbi ga dekite orimasu. Douzo omeshiagari kudasai.',en:'Tea is ready for you. Please enjoy it.'},
+      {jp:'本日はご来社いただき、誠にありがとうございました。',romaji:'Honjitsu wa go-raissha itadaki, makoto ni arigatou gozaimashita.',en:'Thank you sincerely for visiting our office today.'},
+    ],
+    quiz:[
+      {display:'おもてなし',q:'おもてなし is best described as:',opts:['Formal Japanese greetings','Wholehearted anticipatory hospitality','Office hierarchy rules','Business card exchange'],ans:1},
+      {display:'気配り',q:'気配り (kikubari) means:',opts:['Office layout','Customer service rules','Attentiveness / looking out for others','Meeting agenda'],ans:2},
+      {display:'お見送り',q:'お見送り (omioukuri) means:',opts:['Welcoming a guest','Seeing a guest off / farewell escort','Setting up a room','Offering tea'],ans:1},
+      {display:'配慮',q:'配慮 (hairyo) means:',opts:['Greeting','Hospitality ranking','Thoughtful consideration','Client type'],ans:2},
+    ],
+    typing:[
+      {prompt:'Write "hospitality" (the philosophy)',answer:'おもてなし',hint:'o-mo-te-na-shi → おもてなし'},
+      {prompt:'Write "customer service"',answer:'接客',hint:'sek-kya-ku → 接客'},
+    ]
+  }
+
+}; /* end LESSON_DB */
+
+/* ─────────────────────────────────────────────────────────────────
+   STATE
+   ───────────────────────────────────────────────────────────────── */
+// API key is securely stored server-side — never exposed to client
+let xp = parseInt(localStorage.getItem('nm_xp') || '0');
+let completed = JSON.parse(localStorage.getItem('nm_done') || '[]');
+let streak = parseInt(localStorage.getItem('nm_streak') || '0');
+
+let CL = null; // current lesson context
+let step = 0;
+let quizIdx = 0;
+let quizScore = 0;
+let typingIdx = 0;
+let sentIdx = 0;
+let aiHistory = [];
+
+/* ─────────────────────────────────────────────────────────────────
+   SCREEN HELPERS
+   ───────────────────────────────────────────────────────────────── */
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   LAUNCH
+   ───────────────────────────────────────────────────────────────── */
+function launchCourse() {
+  // Key already loaded from localStorage at init — just launch
+  updateStreak();
+  renderMap();
+  show('map');
+}
+
+function updateStreak() {
+  const today = new Date().toDateString();
+  const last = localStorage.getItem('nm_last');
+  if (last === today) return;
+  const yesterday = new Date(Date.now() - 86400000).toDateString();
+  streak = (last === yesterday) ? streak + 1 : 1;
+  localStorage.setItem('nm_streak', streak);
+  localStorage.setItem('nm_last', today);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   COURSE MAP
+   ───────────────────────────────────────────────────────────────── */
+function renderMap() {
+  const totalLessons = LEVELS.reduce((a,l) => a + l.lessons.length, 0);
+  const donePct = Math.round(completed.length / totalLessons * 100);
+
+  document.getElementById('nav-xp').textContent = `⭐ ${xp.toLocaleString()} XP`;
+  document.getElementById('nav-streak').textContent = `🔥 ${streak} day${streak!==1?'s':''}`;
+  document.getElementById('map-fill').style.width = donePct + '%';
+  document.getElementById('map-pct-label').textContent = `${donePct}% complete`;
+  document.getElementById('stat-done').textContent = completed.length;
+  document.getElementById('stat-xp').textContent = xp.toLocaleString();
+  document.getElementById('stat-streak').textContent = streak;
+
+  const container = document.getElementById('levelsContainer');
+
+  container.innerHTML = LEVELS.map((lev, li) => {
+    const levelDone = lev.lessons.filter((_,i) => completed.includes(`${li}-${i}`)).length;
+    const allDone = levelDone === lev.lessons.length;
+    const prevLevDone = li === 0 || LEVELS[li-1].lessons.every((_,i) => completed.includes(`${li-1}-${i}`));
+    const isLocked = !prevLevDone;
+
+    let badgeHTML;
+    if (allDone)       badgeHTML = `<span class="level-badge" style="background:#d4ede5;color:#0f6e56">✓ Complete</span>`;
+    else if (isLocked) badgeHTML = `<span class="level-badge" style="background:#e8dfd0;color:#999">🔒 Locked</span>`;
+    else               badgeHTML = `<span class="level-badge" style="background:${lev.badge.bg};color:${lev.badge.color}">${levelDone}/${lev.lessons.length} done</span>`;
+
+    const lessonsHTML = lev.lessons.map((les, i) => {
+      const key = `${li}-${i}`;
+      const isDone = completed.includes(key);
+      const prevDone = i === 0 || completed.includes(`${li}-${i-1}`);
+      const lesLocked = isLocked || (!isDone && !prevDone);
+      return `
+        <div class="lesson-row ${lesLocked ? 'locked' : ''}" onclick="${lesLocked ? '' : `openLesson(${li},${i})`}">
+          <div class="lesson-num-badge" style="background:${isDone ? lev.badge.bg : '#f0f0f0'};color:${isDone ? lev.accentColor : '#aaa'}">
+            ${isDone ? '✓' : i+1}
+          </div>
+          <div class="lesson-text">
+            <div class="lesson-name">${les.title}</div>
+            <div class="lesson-jp-name">${les.jp}</div>
+          </div>
+          <div class="lesson-action">${lesLocked ? '🔒' : isDone ? '↩' : '→'}</div>
+        </div>`;
+    }).join('');
+
+    return `
+      <div class="level-card" id="lcard-${li}">
+        <div class="level-header" onclick="toggleLevel(${li})">
+          <div class="level-icon-wrap" style="background:${lev.badge.bg}">${lev.icon}</div>
+          <div class="level-meta">
+            <div class="level-title" style="color:${isLocked?'#aaa':lev.accentColor}">${lev.name}</div>
+            <div class="level-jp">${lev.nameJP}</div>
+            <div class="level-desc-text">${lev.desc}</div>
+          </div>
+          ${badgeHTML}
+          <span class="level-chevron">▼</span>
+        </div>
+        <div class="lessons-panel">${lessonsHTML}</div>
+      </div>`;
+  }).join('');
+}
+
+function toggleLevel(li) {
+  document.getElementById('lcard-' + li).classList.toggle('open');
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   OPEN LESSON
+   ───────────────────────────────────────────────────────────────── */
+function openLesson(li, i) {
+  const lev = LEVELS[li];
+  const les = lev.lessons[i];
+  const db  = LESSON_DB[les.type] || LESSON_DB['greet'];
+  CL = { li, i, lev, les, db };
+  step = 0; quizIdx = 0; quizScore = 0; typingIdx = 0; sentIdx = 0; aiHistory = [];
+  show('lesson');
+  renderStep();
+}
+
+function goToMap() {
+  renderMap();
+  show('map');
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   STEP ROUTER
+   Steps: 0=explain, 1=vocab, 2=grammar, 3=sentences, 4=quiz, 5=typing, 6=ai, 7=done
+   ───────────────────────────────────────────────────────────────── */
+const TOTAL_STEPS = 7;
+
+function renderStep() {
+  const pct = Math.round(step / TOTAL_STEPS * 100);
+  document.getElementById('lesson-top-fill').style.width = pct + '%';
+  document.getElementById('lesson-xp-label').textContent = `+${quizScore * 10} XP`;
+  const body = document.getElementById('lessonBody');
+  if      (step === 0) renderExplain(body);
+  else if (step === 1) renderVocab(body);
+  else if (step === 2) renderGrammar(body);
+  else if (step === 3) renderSentences(body);
+  else if (step === 4) renderQuiz(body);
+  else if (step === 5) renderTyping(body);
+  else if (step === 6) renderAI(body);
+  else                 renderComplete();
+}
+
+function advance() { step++; renderStep(); }
+
+/* ─────────────────────────────────────────────────────────────────
+   STEP 0 — EXPLAIN
+   ───────────────────────────────────────────────────────────────── */
+function renderExplain(body) {
+  const { lev, les, db } = CL;
+  const kpHTML = (db.keyPoints || []).map(k =>
+    `<div class="key-point"><span class="kp-icon">→</span><span>${k}</span></div>`
+  ).join('');
+
+  body.innerHTML = `
+    <div class="step-pill" style="background:${lev.badge.bg};color:${lev.accentColor}">
+      📖 Textbook Lesson
+    </div>
+    <div class="lesson-card">
+      <div class="explain-header">
+        <div class="explain-icon-big">${lev.icon}</div>
+        <div>
+          <div class="explain-lesson-title">${les.title}</div>
+          <div class="explain-lesson-jp">${les.jp}</div>
+        </div>
+      </div>
+      <div class="textbook-def"><p>${db.explain}</p></div>
+      ${kpHTML ? `<div class="key-points">${kpHTML}</div>` : ''}
+    </div>
+    <button class="btn-continue-big" onclick="advance()">Continue to Vocabulary →</button>`;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   STEP 1 — VOCABULARY
+   ───────────────────────────────────────────────────────────────── */
+function renderVocab(body) {
+  const { lev, db } = CL;
+  const cards = db.vocab.map(v => `
+    <div class="vocab-card" title="${v.romaji}">
+      <div class="vc-jp">${v.jp}</div>
+      <div class="vc-romaji">${v.romaji}</div>
+      <div class="vc-en">${v.en}</div>
+    </div>`).join('');
+
+  body.innerHTML = `
+    <div class="step-pill" style="background:${lev.badge.bg};color:${lev.accentColor}">
+      📚 Vocabulary — ${db.vocab.length} words
+    </div>
+    <div class="info-banner">💡 Click / hover each card to see the reading. Study these before the quiz!</div>
+    <div class="lesson-card">
+      <div class="vocab-grid">${cards}</div>
+    </div>
+    <button class="btn-continue-big" onclick="advance()">Continue to Grammar →</button>`;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   STEP 2 — GRAMMAR TABLE
+   ───────────────────────────────────────────────────────────────── */
+function renderGrammar(body) {
+  const { lev, db } = CL;
+  const headers = db.grammarHeaders || [];
+  const rows    = db.grammarRows    || [];
+
+  const ths = headers.map(h => `<th>${h}</th>`).join('');
+  const trs = rows.map(r =>
+    `<tr>${r.map((cell,ci) => `<td ${ci===0?'class="cell-jp"':''}>${cell}</td>`).join('')}</tr>`
+  ).join('');
+
+  body.innerHTML = `
+    <div class="step-pill" style="background:${lev.badge.bg};color:${lev.accentColor}">
+      📐 Grammar & Reference
+    </div>
+    <div class="info-banner">📘 This is your reference table. Study it — the quiz tests this material.</div>
+    <div class="lesson-card" style="padding:0;overflow:hidden">
+      <div class="grammar-table-wrap">
+        <table class="grammar-table">
+          <thead><tr>${ths}</tr></thead>
+          <tbody>${trs}</tbody>
+        </table>
+      </div>
+    </div>
+    <button class="btn-continue-big" onclick="advance()">Continue to Example Sentences →</button>`;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   STEP 3 — SENTENCES (with navigation)
+   ───────────────────────────────────────────────────────────────── */
+function renderSentences(body) {
+  const { lev, db } = CL;
+  const sents = db.sentences || [];
+  if (sents.length === 0) { advance(); return; }
+  sentIdx = Math.min(sentIdx, sents.length - 1);
+  const s = sents[sentIdx];
+
+  body.innerHTML = `
+    <div class="step-pill" style="background:${lev.badge.bg};color:${lev.accentColor}">
+      💬 Example Sentences (${sentIdx+1}/${sents.length})
+    </div>
+    <div class="info-banner">🔊 Read each sentence aloud. Try to understand BEFORE looking at the translation!</div>
+    <div class="lesson-card">
+      <div class="sentence-builder">
+        <div class="sentence-example">${s.jp}</div>
+        <div class="sentence-romaji">${s.romaji}</div>
+        <div class="sentence-en">${s.en}</div>
+      </div>
+      <div class="sentence-nav">
+        ${sentIdx > 0 ? `<button class="btn-sn" onclick="sentIdx--;renderSentences(document.getElementById('lessonBody'))">← Prev</button>` : ''}
+        ${sentIdx < sents.length-1 ? `<button class="btn-sn" onclick="sentIdx++;renderSentences(document.getElementById('lessonBody'))">Next →</button>` : ''}
+      </div>
+    </div>
+    <button class="btn-continue-big" onclick="advance()">Start Quiz →</button>
+    <button class="btn-secondary" onclick="advance()">Skip to quiz</button>`;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   STEP 4 — QUIZ
+   ───────────────────────────────────────────────────────────────── */
+function renderQuiz(body) {
+  const { lev, db } = CL;
+  const quiz = db.quiz || [];
+  if (quizIdx >= quiz.length) { advance(); return; }
+
+  const q = quiz[quizIdx];
+  const dots = quiz.map((_,i) => `<div class="qdot ${i<quizIdx?'done':i===quizIdx?'current':''}"></div>`).join('');
+  const opts = q.opts.map((o,i) =>
+    `<button class="q-opt" id="qopt${i}" onclick="answerQ(${i},${q.ans},${quiz.length})">${o}</button>`
+  ).join('');
+
+  body.innerHTML = `
+    <div class="step-pill" style="background:${lev.badge.bg};color:${lev.accentColor}">
+      ⚡ Quiz — Question ${quizIdx+1} of ${quiz.length}
+    </div>
+    <div class="lesson-card">
+      <div class="quiz-question-block">
+        <div class="quiz-q-label">What does this mean / read as?</div>
+        <div class="quiz-jp-display">${q.display}</div>
+        <div class="quiz-q-text">${q.q}</div>
+      </div>
+      <div class="quiz-dots">${dots}</div>
+      <div class="quiz-options">${opts}</div>
+      <button class="btn-next-quiz" id="nextQBtn" onclick="quizIdx++;renderQuiz(document.getElementById('lessonBody'))">
+        ${quizIdx < quiz.length-1 ? 'Next Question →' : 'Finish Quiz →'}
+      </button>
+    </div>`;
+}
+
+function answerQ(chosen, correct, total) {
+  document.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
+  document.getElementById('qopt' + correct).classList.add('correct');
+  if (chosen !== correct) document.getElementById('qopt' + chosen).classList.add('wrong');
+  else quizScore++;
+  document.getElementById('lesson-xp-label').textContent = `+${quizScore*10} XP`;
+  document.getElementById('nextQBtn').classList.add('visible');
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   STEP 5 — TYPING PRACTICE
+   ───────────────────────────────────────────────────────────────── */
+function renderTyping(body) {
+  const { lev, db } = CL;
+  const items = db.typing || [];
+  if (items.length === 0) { advance(); return; }
+  typingIdx = Math.min(typingIdx, items.length - 1);
+  const item = items[typingIdx];
+
+  body.innerHTML = `
+    <div class="step-pill" style="background:${lev.badge.bg};color:${lev.accentColor}">
+      ✍️ Writing Practice — ${typingIdx+1}/${items.length}
+    </div>
+    <div class="lesson-card">
+      <div class="type-display">${item.prompt}</div>
+      <div class="type-hint">Hint: ${item.hint}</div>
+      <input class="type-input" id="typeIn" placeholder="Type the Japanese here..."
+        onkeydown="if(event.key==='Enter')checkType('${item.answer.replace(/'/g,"\\'")}')">
+      <button class="btn-check" onclick="checkType('${item.answer.replace(/'/g,"\\'")}')">Check ✓</button>
+      <div class="type-feedback" id="typeFB"></div>
+      <div style="margin-top:1rem;display:flex;gap:0.75rem">
+        ${typingIdx > 0 ? `<button class="btn-secondary" style="flex:1;margin:0" onclick="typingIdx--;renderTyping(document.getElementById('lessonBody'))">← Prev</button>` : ''}
+        ${typingIdx < items.length-1 ? `<button class="btn-secondary" style="flex:1;margin:0" onclick="typingIdx++;renderTyping(document.getElementById('lessonBody'))">Next →</button>` : ''}
+      </div>
+    </div>
+    <button class="btn-continue-big" onclick="advance()">Continue to AI Sensei →</button>
+    <button class="btn-secondary" onclick="advance()">Skip writing practice</button>`;
+}
+
+function checkType(answer) {
+  const inp = document.getElementById('typeIn');
+  const fb  = document.getElementById('typeFB');
+  const val = inp.value.trim();
+  inp.classList.remove('correct','wrong');
+  fb.className = 'type-feedback';
+  if (val === answer) {
+    inp.classList.add('correct');
+    fb.classList.add('ok');
+    fb.textContent = '✓ 正解！(Seikai! — Correct!) 素晴らしい！';
+    quizScore++;
+    document.getElementById('lesson-xp-label').textContent = `+${quizScore*10} XP`;
+  } else {
+    inp.classList.add('wrong');
+    fb.classList.add('bad');
+    fb.textContent = `✗ Not quite. The answer is: ${answer}`;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   STEP 6 — AI SENSEI CHAT
+   ───────────────────────────────────────────────────────────────── */
+const AI_SUGGESTED = [
+  'Give me a practice sentence using today\'s vocabulary',
+  'What is the most important thing to remember from this lesson?',
+  'How is this used in real Japanese workplaces?',
+  'Quiz me on what I just learned',
+  'Explain the most difficult grammar point again',
+  'Give me a conversation example using what I learned',
+];
+
+function renderAI(body) {
+  const { lev, les } = CL;
+  if (aiHistory.length === 0) {
+    aiHistory.push({
+      role:'sensei',
+      text:`こんにちは！I'm Sensei AI — your personal Japanese tutor powered by Gemini. You've just completed the "${les.title}" lesson (${les.jp}). Ask me anything: practice sentences, grammar clarifications, cultural context, or just try chatting in Japanese! 頑張ってください！`
+    });
+  }
+
+  const sqHTML = AI_SUGGESTED.map(q =>
+    `<button class="ai-sq" onclick="fillAI(this.textContent)">${q}</button>`
+  ).join('');
+
+  body.innerHTML = `
+    <div class="step-pill" style="background:${lev.badge.bg};color:${lev.accentColor}">
+      🤖 AI Sensei — Ask Anything
+    </div>
+    <div class="ai-tutor-card">
+      <div class="ai-header-row">
+        <div class="ai-avatar">先</div>
+        <div>
+          <div class="ai-info-name">Sensei AI</div>
+          <div class="ai-info-role">Your Japanese Tutor · Gemini Powered</div>
+        </div>
+        <div class="ai-status-dot"></div>
+      </div>
+      <div class="ai-suggested-questions">${sqHTML}</div>
+      <div class="ai-chat-box" id="aiChat"></div>
+      <div class="ai-input-row">
+        <input class="ai-text-input" id="aiInput"
+          placeholder="Ask in English or Japanese..."
+          onkeydown="if(event.key==='Enter')sendAI()">
+        <button class="btn-ai-send" id="aiSendBtn" onclick="sendAI()">送る</button>
+      </div>
+    </div>
+    <button class="btn-continue-big" style="margin-top:1.5rem" onclick="advance()">Complete Lesson ✓</button>
+    <button class="btn-secondary" onclick="advance()">Skip AI chat</button>`;
+
+  renderAIChat();
+}
+
+function fillAI(text) {
+  document.getElementById('aiInput').value = text;
+  document.getElementById('aiInput').focus();
+}
+
+function renderAIChat() {
+  const box = document.getElementById('aiChat');
+  if (!box) return;
+  box.innerHTML = aiHistory.map(m => `
+    <div class="ai-bubble ${m.role}">
+      <div class="ai-bubble-label">${m.role === 'sensei' ? '🌸 Sensei' : '👤 You'}</div>
+      ${m.text}
+    </div>`).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+async function sendAI() {
+  const inp = document.getElementById('aiInput');
+  const btn = document.getElementById('aiSendBtn');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  aiHistory.push({ role:'student', text });
+  renderAIChat();
+  btn.disabled = true;
+  btn.textContent = '...';
+
+  const { lev, les, db } = CL;
+
+  // Add typing indicator
+  aiHistory.push({ role:'sensei', text:'<span class="typing-indicator"><span></span><span></span><span></span></span>' });
+  renderAIChat();
+
+  const systemPrompt = `You are a warm, expert Japanese language teacher called Sensei AI.
+The student just completed the lesson: "${les.title}" (${les.jp}) at level: ${lev.name}.
+Lesson content includes vocabulary like: ${db.vocab.slice(0,5).map(v => v.jp + ' (' + v.romaji + ' = ' + v.en + ')').join(', ')}.
+
+Your rules:
+- Always encourage and be patient. Language learning takes time.
+- Mix Japanese with English explanations. Use furigana format: 先生（せんせい）
+- Give examples using the lesson's vocabulary whenever possible.
+- Keep responses under 200 words.
+- If the student writes Japanese, correct gently with praise.
+- If the student asks to be quizzed, make a short quiz question.
+- For cultural questions, give genuine depth.
+- End responses with a small encouragement or a follow-up question to keep learning going.`;
+
+  const contents = aiHistory
+    .filter(m => m.role !== 'sensei' || !m.text.includes('typing-indicator'))
+    .slice(-8)
+    .map(m => ({
+      role: m.role === 'sensei' ? 'model' : 'user',
+      parts: [{ text: m.text }]
+    }));
+
+  // Remove typing indicator placeholder
+  aiHistory.pop();
+
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system: systemPrompt,
+        messages: contents
+      })
+    });
+    const json = await res.json();
+    const reply = json.reply
+      || (json.error ? `Error: ${json.error}` : 'AI Sensei is unavailable right now. All lessons still work!');
+    aiHistory.push({ role:'sensei', text: reply });
+  } catch (e) {
+    aiHistory.push({ role:'sensei', text: 'AI Sensei is temporarily unavailable. All lessons, quizzes, and flashcards still work! Try again in a moment.' });
+  }
+
+  renderAIChat();
+  btn.disabled = false;
+  btn.textContent = '送る';
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   STEP 7 — COMPLETE
+   ───────────────────────────────────────────────────────────────── */
+function renderComplete() {
+  const { li, i, lev, les } = CL;
+  const key = `${li}-${i}`;
+  if (!completed.includes(key)) {
+    completed.push(key);
+    xp += quizScore * 10 + 50;
+    localStorage.setItem('nm_done', JSON.stringify(completed));
+    localStorage.setItem('nm_xp', xp);
+  }
+
+  const msgs = [
+    { jp:'素晴らしい！', en:'Wonderful!' },
+    { jp:'よくできました！', en:'Well done!' },
+    { jp:'完璧です！', en:'Perfect!' },
+    { jp:'お見事！', en:'Magnificent!' },
+  ];
+  const msg = msgs[Math.floor(Math.random() * msgs.length)];
+
+  document.getElementById('completeCard').innerHTML = `
+    <div class="complete-trophy">🎌</div>
+    <div class="complete-h">${msg.en}</div>
+    <div class="complete-jp">${msg.jp}</div>
+    <div class="complete-sub">
+      You completed:<br>
+      <strong>${les.title}</strong><br>
+      <span style="font-family:'Noto Sans JP',sans-serif;color:var(--sakura)">${les.jp}</span>
+    </div>
+    <div class="complete-stats">
+      <div class="cs">
+        <div class="cs-num" style="color:var(--sakura)">${quizScore}</div>
+        <div class="cs-lbl">Quiz correct</div>
+      </div>
+      <div class="cs">
+        <div class="cs-num" style="color:var(--gold)">${quizScore*10+50}</div>
+        <div class="cs-lbl">XP earned</div>
+      </div>
+      <div class="cs">
+        <div class="cs-num" style="color:var(--jade)">${completed.length}</div>
+        <div class="cs-lbl">Total done</div>
+      </div>
+    </div>
+    <div class="xp-earned-banner">⭐ +${quizScore*10+50} XP — Total: ${xp.toLocaleString()} XP</div>
+    <button class="btn-done" onclick="goToMap()">← Back to Course Map</button>
+    <button class="btn-again" onclick="openLesson(${li},${i})">↩ Redo this lesson</button>`;
+
+  show('complete');
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   BOOT — pre-open first level on map load
+   ───────────────────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  // nothing needed — show home by default
+});
+
+/* ═════════════════════════════════════════════════════════════════
+   TEXT-TO-SPEECH
+   ═════════════════════════════════════════════════════════════════ */
+function speakText(text, lang='ja-JP') {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = lang;
+  utt.rate = 0.85;
+  utt.pitch = 1;
+  const voices = speechSynthesis.getVoices();
+  const jpVoice = voices.find(v => v.lang.startsWith('ja'));
+  if (jpVoice) utt.voice = jpVoice;
+  speechSynthesis.speak(utt);
+}
+
+// Ensure voices loaded
+if (window.speechSynthesis) {
+  speechSynthesis.getVoices();
+  speechSynthesis.addEventListener('voiceschanged', () => speechSynthesis.getVoices());
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   KANA CHART
+   ═════════════════════════════════════════════════════════════════ */
+const HIRAGANA = [
+  // row label, [char, romaji] pairs
+  { row:'Vowels',  chars:[['あ','a'],['い','i'],['う','u'],['え','e'],['お','o']] },
+  { row:'K',       chars:[['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko']] },
+  { row:'S',       chars:[['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so']] },
+  { row:'T',       chars:[['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to']] },
+  { row:'N',       chars:[['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no']] },
+  { row:'H',       chars:[['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho']] },
+  { row:'M',       chars:[['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo']] },
+  { row:'Y',       chars:[['や','ya'],['—',''],['ゆ','yu'],['—',''],['よ','yo']] },
+  { row:'R',       chars:[['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro']] },
+  { row:'W',       chars:[['わ','wa'],['—',''],['—',''],['—',''],['を','wo']] },
+  { row:'N',       chars:[['ん','n']] },
+  { row:'G (voiced)',chars:[['が','ga'],['ぎ','gi'],['ぐ','gu'],['げ','ge'],['ご','go']] },
+  { row:'Z (voiced)',chars:[['ざ','za'],['じ','ji'],['ず','zu'],['ぜ','ze'],['ぞ','zo']] },
+  { row:'D (voiced)',chars:[['だ','da'],['ぢ','ji'],['づ','zu'],['で','de'],['ど','do']] },
+  { row:'B (voiced)',chars:[['ば','ba'],['び','bi'],['ぶ','bu'],['べ','be'],['ぼ','bo']] },
+  { row:'P (semi)',  chars:[['ぱ','pa'],['ぴ','pi'],['ぷ','pu'],['ぺ','pe'],['ぽ','po']] },
+];
+
+const KATAKANA = [
+  { row:'Vowels',  chars:[['ア','a'],['イ','i'],['ウ','u'],['エ','e'],['オ','o']] },
+  { row:'K',       chars:[['カ','ka'],['キ','ki'],['ク','ku'],['ケ','ke'],['コ','ko']] },
+  { row:'S',       chars:[['サ','sa'],['シ','shi'],['ス','su'],['セ','se'],['ソ','so']] },
+  { row:'T',       chars:[['タ','ta'],['チ','chi'],['ツ','tsu'],['テ','te'],['ト','to']] },
+  { row:'N',       chars:[['ナ','na'],['ニ','ni'],['ヌ','nu'],['ネ','ne'],['ノ','no']] },
+  { row:'H',       chars:[['ハ','ha'],['ヒ','hi'],['フ','fu'],['ヘ','he'],['ホ','ho']] },
+  { row:'M',       chars:[['マ','ma'],['ミ','mi'],['ム','mu'],['メ','me'],['モ','mo']] },
+  { row:'Y',       chars:[['ヤ','ya'],['—',''],['ユ','yu'],['—',''],['ヨ','yo']] },
+  { row:'R',       chars:[['ラ','ra'],['リ','ri'],['ル','ru'],['レ','re'],['ロ','ro']] },
+  { row:'W',       chars:[['ワ','wa'],['—',''],['—',''],['—',''],['ヲ','wo']] },
+  { row:'N',       chars:[['ン','n']] },
+  { row:'G',       chars:[['ガ','ga'],['ギ','gi'],['グ','gu'],['ゲ','ge'],['ゴ','go']] },
+  { row:'Z',       chars:[['ザ','za'],['ジ','ji'],['ズ','zu'],['ゼ','ze'],['ゾ','zo']] },
+  { row:'D',       chars:[['ダ','da'],['ヂ','ji'],['ヅ','zu'],['デ','de'],['ド','do']] },
+  { row:'B',       chars:[['バ','ba'],['ビ','bi'],['ブ','bu'],['ベ','be'],['ボ','bo']] },
+  { row:'P',       chars:[['パ','pa'],['ピ','pi'],['プ','pu'],['ペ','pe'],['ポ','po']] },
+  { row:'Combos',  chars:[['キャ','kya'],['キュ','kyu'],['キョ','kyo'],['シャ','sha'],['シュ','shu']] },
+  { row:'More',    chars:[['ショ','sho'],['チャ','cha'],['チュ','chu'],['チョ','cho'],['ニャ','nya']] },
+];
+
+let currentKanaSet = 'hiragana';
+
+function openKanaChart() {
+  show('kana');
+  renderKanaChart(currentKanaSet);
+}
+
+function switchKanaTab(set, btn) {
+  currentKanaSet = set;
+  document.querySelectorAll('.kana-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderKanaChart(set);
+}
+
+function renderKanaChart(set) {
+  const data = set === 'hiragana' ? HIRAGANA : KATAKANA;
+  const label = set === 'hiragana' ? 'Hiragana — ひらがな' : 'Katakana — カタカナ';
+  const box = document.getElementById('kanaChartContent');
+
+  let html = `<div class="kana-section-title">${set==='hiragana'?'🌸':'🔷'} ${label}</div>`;
+  html += '<div style="background:var(--sky-light);border-left:3px solid var(--sky);border-radius:0 10px 10px 0;padding:0.8rem 1rem;font-size:0.85rem;color:#2a5f98;margin-bottom:1.5rem">💡 Tap any character to hear its pronunciation. Learn each row before moving on.</div>';
+  
+  data.forEach(rowData => {
+    html += `<div style="margin-bottom:0.35rem;font-size:0.72rem;font-weight:700;letter-spacing:0.06em;color:#aaa;text-transform:uppercase;padding-left:0.25rem">${rowData.row}-row</div>`;
+    html += '<div class="kana-grid" style="margin-bottom:1rem">';
+    rowData.chars.forEach(([ch, rom]) => {
+      if (ch === '—') {
+        html += `<div class="kana-cell" style="opacity:0.2;cursor:default"><span class="kana-char" style="color:#ccc">—</span><span class="kana-rom"></span></div>`;
+      } else {
+        html += `<div class="kana-cell" onclick="playKana(this,'${ch}','${rom}')"><span class="kana-char">${ch}</span><span class="kana-rom">${rom}</span></div>`;
+      }
+    });
+    html += '</div>';
+  });
+
+  box.innerHTML = html;
+}
+
+function playKana(el, char, rom) {
+  document.querySelectorAll('.kana-cell.playing').forEach(c => c.classList.remove('playing'));
+  el.classList.add('playing');
+  speakText(char);
+  setTimeout(() => el.classList.remove('playing'), 1000);
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   FLASHCARD MODE
+   ═════════════════════════════════════════════════════════════════ */
+let fcDeck = [];
+let fcIndex = 0;
+let fcFlipped = false;
+let fcCorrect = 0;
+let fcTotal = 0;
+
+function openFlashcards() {
+  // Build deck from all unlocked lesson vocab
+  fcDeck = [];
+  LEVELS.forEach((lev, li) => {
+    lev.lessons.forEach((les, i) => {
+      if (completed.includes(`${li}-${i}`) || i === 0) {
+        const db = LESSON_DB[les.type];
+        if (db && db.vocab) {
+          db.vocab.forEach(v => {
+            if (!v.jp.includes('〜') && !v.jp.includes('（')) {
+              fcDeck.push({ jp: v.jp, romaji: v.romaji, en: v.en, level: lev.name });
+            }
+          });
+        }
+      }
+    });
+  });
+  // Shuffle
+  for (let i = fcDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+  }
+  fcDeck = fcDeck.slice(0, 20); // max 20 per session
+  fcIndex = 0; fcFlipped = false; fcCorrect = 0; fcTotal = 0;
+  show('flashcard');
+  document.getElementById('fc-xp-chip').textContent = `⭐ ${xp.toLocaleString()} XP`;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const box = document.getElementById('fcContainer');
+  if (fcIndex >= fcDeck.length) {
+    // Session complete
+    box.innerHTML = `
+      <div style="background:white;border-radius:20px;padding:3rem;text-align:center;border:1px solid var(--border);box-shadow:var(--shadow-md)">
+        <div style="font-size:3.5rem;margin-bottom:1rem">🎌</div>
+        <div style="font-size:1.5rem;font-weight:700;margin-bottom:0.5rem">Session Complete!</div>
+        <div style="font-family:'Noto Serif JP',serif;font-size:1.1rem;color:var(--sakura);margin-bottom:1rem">お疲れ様でした！</div>
+        <div style="color:#888;margin-bottom:1.5rem">Score: <strong>${fcCorrect} / ${fcTotal}</strong> correct</div>
+        <div style="background:var(--gold-light);color:var(--gold);padding:0.75rem 1.5rem;border-radius:10px;font-weight:700;margin-bottom:1.5rem;display:inline-block">⭐ +${fcCorrect * 5} XP</div>
+        <br>
+        <button onclick="openFlashcards()" style="padding:0.9rem 2rem;background:var(--sakura);color:white;border:none;border-radius:12px;font-size:0.95rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-right:0.5rem">New Session</button>
+        <button onclick="goToMap()" style="padding:0.9rem 2rem;background:transparent;border:1.5px solid var(--border);border-radius:12px;font-size:0.95rem;cursor:pointer;font-family:'DM Sans',sans-serif">← Map</button>
+      </div>`;
+    xp += fcCorrect * 5;
+    localStorage.setItem('nm_xp', xp);
+    document.getElementById('fc-xp-chip').textContent = `⭐ ${xp.toLocaleString()} XP`;
+    return;
+  }
+
+  const card = fcDeck[fcIndex];
+  const pct = Math.round(fcIndex / fcDeck.length * 100);
+
+  box.innerHTML = `
+    <div class="fc-header">
+      <h2>Flashcard Practice</h2>
+      <p>${card.level}</p>
+    </div>
+    <div class="fc-progress">${fcIndex + 1} / ${fcDeck.length} · ${fcCorrect} correct so far</div>
+    <div class="fc-progress-bar"><div class="fc-progress-fill" style="width:${pct}%"></div></div>
+    <div class="fc-card-wrap" onclick="flipFC()">
+      <div class="fc-card" id="fcCard">
+        <div class="fc-face fc-front">
+          <div class="fc-jp">${card.jp}</div>
+          <div class="fc-tap-hint">Tap to reveal meaning</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-rom">${card.romaji}</div>
+          <div class="fc-en">${card.en}</div>
+          <button class="fc-speaker-btn" onclick="event.stopPropagation();speakText('${card.jp.replace(/'/g,"\'")}')">🔊 Hear it</button>
+        </div>
+      </div>
+    </div>
+    <div class="fc-controls" id="fcControls" style="display:none">
+      <button class="fc-btn fc-btn-wrong" onclick="fcAnswer(false)">✗ Didn't know</button>
+      <button class="fc-btn fc-btn-correct" onclick="fcAnswer(true)">✓ Got it!</button>
+    </div>
+    <button onclick="speakText('${card.jp.replace(/'/g,"\'")}'); " style="width:100%;padding:0.7rem;background:var(--sky-light);color:var(--sky);border:1px solid rgba(58,111,168,0.2);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;cursor:pointer;margin-top:0.5rem">🔊 Pronounce</button>`;
+  
+  fcFlipped = false;
+}
+
+function flipFC() {
+  const card = document.getElementById('fcCard');
+  if (!card) return;
+  fcFlipped = !fcFlipped;
+  card.classList.toggle('flipped', fcFlipped);
+  if (fcFlipped) document.getElementById('fcControls').style.display = 'flex';
+}
+
+function fcAnswer(correct) {
+  if (correct) fcCorrect++;
+  fcTotal++;
+  fcIndex++;
+  renderFlashcard();
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   SPEAK BUTTON IN VOCAB CARDS (enhance renderVocab)
+   ═════════════════════════════════════════════════════════════════ */
+// Override renderVocab to include speak buttons
+const _originalRenderVocab = renderVocab;
+function renderVocab(body) {
+  const { lev, db } = CL;
+  const cards = db.vocab.map(v => {
+    const safeJp = v.jp.replace(/'/g, "\'");
+    return `
+    <div class="vocab-card" title="${v.romaji}">
+      <div class="vc-jp">${v.jp}</div>
+      <div class="vc-romaji">${v.romaji}</div>
+      <div class="vc-en">${v.en}</div>
+      <button class="speak-btn" onclick="event.stopPropagation();speakText('${safeJp}')">🔊 Hear</button>
+    </div>`;
+  }).join('');
+
+  body.innerHTML = `
+    <div class="step-pill" style="background:${lev.badge.bg};color:${lev.accentColor}">
+      📚 Vocabulary — ${db.vocab.length} words
+    </div>
+    <div class="info-banner">💡 Click 🔊 to hear the pronunciation. Study these before the quiz!</div>
+    <div class="lesson-card">
+      <div class="vocab-grid">${cards}</div>
+    </div>
+    <button class="btn-continue-big" onclick="advance()">Continue to Grammar →</button>`;
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   ENHANCED RENDER SENTENCES — adds speak button
+   ═════════════════════════════════════════════════════════════════ */
+function renderSentences(body) {
+  const { lev, db } = CL;
+  const sents = db.sentences || [];
+  if (sents.length === 0) { advance(); return; }
+  sentIdx = Math.min(sentIdx, sents.length - 1);
+  const s = sents[sentIdx];
+  const safeJp = s.jp.replace(/'/g, "\'");
+
+  body.innerHTML = `
+    <div class="step-pill" style="background:${lev.badge.bg};color:${lev.accentColor}">
+      💬 Example Sentences (${sentIdx+1}/${sents.length})
+    </div>
+    <div class="info-banner">🔊 Read each sentence aloud. Try to understand BEFORE looking at the translation!</div>
+    <div class="lesson-card">
+      <div class="sentence-builder">
+        <div class="sentence-example">${s.jp}</div>
+        <div class="sentence-romaji">${s.romaji}</div>
+        <div class="sentence-en">${s.en}</div>
+        <button class="speak-btn" style="margin:0.75rem auto 0;display:flex" onclick="speakText('${safeJp}')">🔊 Hear pronunciation</button>
+      </div>
+      <div class="sentence-nav">
+        ${sentIdx > 0 ? `<button class="btn-sn" onclick="sentIdx--;renderSentences(document.getElementById('lessonBody'))">← Prev</button>` : ''}
+        ${sentIdx < sents.length-1 ? `<button class="btn-sn" onclick="sentIdx++;renderSentences(document.getElementById('lessonBody'))">Next →</button>` : ''}
+      </div>
+    </div>
+    <button class="btn-continue-big" onclick="advance()">Start Quiz →</button>
+    <button class="btn-secondary" onclick="advance()">Skip to quiz</button>`;
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   ADMIN PANEL — Ctrl+Shift+K
+   ═════════════════════════════════════════════════════════════════ */
+function openAdmin() {
+  const overlay = document.getElementById('adminOverlay');
+  const input   = document.getElementById('adminKeyInput');
+  const status  = document.getElementById('adminStatus');
+  const current = localStorage.getItem('nm_apikey') || '';
+  if (current) {
+    status.className = 'admin-status set';
+    status.textContent = '✓ API key is set and active — AI Sensei is enabled';
+    input.placeholder = '(key hidden) — paste a new key to replace';
+  } else {
+    status.className = 'admin-status unset';
+    status.textContent = '✗ No API key set — AI Sensei chat is disabled';
+    input.placeholder = 'AIzaSy... paste your Gemini API key';
+  }
+  input.value = '';
+  overlay.style.display = 'flex';
+}
+
+function closeAdmin() {
+  document.getElementById('adminOverlay').style.display = 'none';
+}
+
+function saveAdminKey() {
+  const val = document.getElementById('adminKeyInput').value.trim();
+  if (!val) { alert('Please paste a key first.'); return; }
+  if (!val.startsWith('AIza')) { 
+    alert('That does not look like a valid Gemini key. It should start with "AIza".'); 
+    return; 
+  }
+  localStorage.setItem('nm_apikey', val);
+  APIKEY = val;
+  closeAdmin();
+  // Show success toast
+  showToast('✓ API key saved! AI Sensei is now active.', 'jade');
+}
+
+function clearAdminKey() {
+  if (!confirm('Remove the saved API key? AI Sensei chat will stop working.')) return;
+  localStorage.removeItem('nm_apikey');
+  APIKEY = '';
+  closeAdmin();
+  showToast('Key cleared.', 'muted');
+}
+
+// Keyboard shortcut: Ctrl+Shift+K
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.shiftKey && e.key === 'K') {
+    e.preventDefault();
+    openAdmin();
+  }
+});
+
+/* ── Toast notification ── */
+function showToast(msg, type) {
+  const existing = document.getElementById('nm-toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.id = 'nm-toast';
+  t.style.cssText = `
+    position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);
+    background:${type==='jade'?'#2a7d5f':type==='muted'?'#555':'#e8798a'};
+    color:white;padding:0.85rem 1.75rem;border-radius:30px;
+    font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;
+    box-shadow:0 4px 24px rgba(0,0,0,0.2);z-index:99999;
+    animation:toastIn 0.3s ease;
+  `;
+  t.textContent = msg;
+  const style = document.createElement('style');
+  style.textContent = '@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}';
+  document.head.appendChild(style);
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   RESET PROGRESS
+   ═════════════════════════════════════════════════════════════════ */
+function resetProgress() {
+  const ok = confirm("Reset ALL progress? This will clear your XP, completed lessons, and streak. This cannot be undone.");
+  if (!ok) return;
+  localStorage.removeItem('nm_xp');
+  localStorage.removeItem('nm_done');
+  localStorage.removeItem('nm_streak');
+  localStorage.removeItem('nm_last');
+  // NOTE: nm_apikey is intentionally NOT cleared
+  xp = 0; completed = []; streak = 0;
+  renderMap();
+  showToast('Progress reset! Start fresh — 頑張ってください！', 'sakura');
+}
+
+</script>
+
+<!-- Admin panel removed — key lives securely on server -->
+
+</body>
+</html>
